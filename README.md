@@ -2,7 +2,7 @@
 
 <img src="docs/assets/icon.png" width="128" alt="OpenStream app icon">
 
-# OpenStream
+# BragaFlix
 
 **Movies, series and anime in one native Android app.**
 
