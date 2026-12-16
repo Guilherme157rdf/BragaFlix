@@ -17,9 +17,6 @@ concurrency:
   group: build-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-env:
-  TELEGRAM_APK_CHAT_ID: "@ivorisnoob_chat"
-
 jobs:
   # Nothing builds until this job says the run was started by someone with write
   # access to this repository. Every other job hangs off it via `needs`, so an
@@ -193,7 +190,6 @@ jobs:
         # Telegram changelogs are computed from the last successfully delivered
         # beta head, which can be older than checkout's default shallow history.
         # Full depth also brings origin/main, the fallback starting point.
-        fetch-depth: 0
         persist-credentials: false
 
     - name: Set up JDK 17
