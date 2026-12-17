@@ -2,7 +2,7 @@ package com.ivor.openstream.ui.login
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.bragaflix.data.model.Usuario
+import com.ivor.openstream.data.model.Usuario
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
