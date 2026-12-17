@@ -1,4 +1,4 @@
-package com.bragaflix.data.model
+package com.ivor.openstream.data.model
 
 data class Usuario(
     val usuario: String = "",
