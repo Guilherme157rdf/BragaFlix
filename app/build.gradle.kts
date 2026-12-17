@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.hilt.android)
     alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.serialization)
+    id("com.google.gms.google-services")
 }
 
 val releaseKeystorePath = providers.environmentVariable("OPENSTREAM_KEYSTORE_PATH").orNull
@@ -28,7 +29,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = 8
-        versionName = "2.3"
+        versionName = "2.4"
 
         val localProperties = Properties()
         val localPropertiesFile = rootProject.file("local.properties")
