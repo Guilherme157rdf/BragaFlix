@@ -45,6 +45,12 @@ import com.ivor.openstream.ui.theme.OpenStreamTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
+// === NOVOS IMPORTS PARA LOGIN ===
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.ivor.openstream.ui.login.LoginScreen
+import com.ivor.openstream.ui.login.LoginViewModel
+// =================================
+
 @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -151,7 +157,17 @@ class MainActivity : ComponentActivity() {
                 // Most screens draw their own background without a Scaffold, so this root
                 // Surface is what gives un-styled Text the theme's onBackground color.
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    if (tvMode) {
+
+                    // === BLOCO DE LOGIN ===
+                    val loginViewModel: LoginViewModel = hiltViewModel()
+                    val loginState by loginViewModel.uiState.collectAsState()
+
+                    if (!loginState.isLoggedIn) {
+                        LoginScreen(
+                            viewModel = loginViewModel,
+                            onLoginSuccess = { /* o ViewModel já marca isLoggedIn=true */ }
+                        )
+                    } else if (tvMode) {
                         TvNavigation()
                     } else {
                         // Haptics off: every screen's ticks and taps go to a feedback that does nothing.
@@ -166,6 +182,8 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                     }
+                    // ======================
+
                 }
             }
             }
