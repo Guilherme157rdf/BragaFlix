@@ -96,6 +96,16 @@ fun LoginScreen(
                         Text("Entrar")
                     }
                 }
+
+                // Mostra a validade quando o usuário já está logado
+                // (aparece brevemente antes do onLoginSuccess trocar de tela)
+                state.validade?.let { validade ->
+                    Text(
+                        text = "Válido até ${viewModel.formatarValidade(validade)}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
     }
