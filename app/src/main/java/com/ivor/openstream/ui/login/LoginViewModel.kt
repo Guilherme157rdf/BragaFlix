@@ -37,11 +37,16 @@ class LoginViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
 
+    private var listenerUsuario: ValueEventListener? = null
+
     init {
-        // Restaura sessão ao iniciar o ViewModel
         restaurarSessao()
+        observarUsuarioLogado()
     }
 
+    // ------------------------------------------------------------------
+    // Restauração de sessão (ao abrir o app)
+    // ------------------------------------------------------------------
     private fun restaurarSessao() {
         val usuario = prefs.getString("usuario", null)
         val validade = prefs.getString("validade", null)
@@ -55,11 +60,13 @@ class LoginViewModel @Inject constructor(
                 )
             }
         } else {
-            // Sessão inválida ou expirada -> limpa
             prefs.edit().clear().commit()
         }
     }
 
+    // ------------------------------------------------------------------
+    // Login
+    // ------------------------------------------------------------------
     fun login(usuario: String, senha: String) {
         _uiState.update { it.copy(isLoading = true, error = null) }
 
@@ -82,7 +89,6 @@ class LoginViewModel @Inject constructor(
                             it.copy(isLoading = false, error = "Acesso expirado em ${formatarValidade(user.validade)}")
                         }
                         else -> {
-                            // commit() em vez de apply() para garantir que persista
                             prefs.edit()
                                 .putString("usuario", user.usuario)
                                 .putString("validade", user.validade)
@@ -96,6 +102,7 @@ class LoginViewModel @Inject constructor(
                                     validade = user.validade
                                 )
                             }
+                            observarUsuarioLogado()
                         }
                     }
                 }
@@ -108,7 +115,51 @@ class LoginViewModel @Inject constructor(
             })
     }
 
+    // ------------------------------------------------------------------
+    // Listener em tempo real no nó do usuário logado
+    // ------------------------------------------------------------------
+    private fun observarUsuarioLogado() {
+        val usuario = prefs.getString("usuario", null)
+        if (usuario.isNullOrEmpty()) return
+
+        // Evita duplicar listeners
+        pararObservacao()
+
+        listenerUsuario = object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                val user = snapshot.children.firstOrNull()?.getValue(Usuario::class.java)
+                when {
+                    user == null -> logout()
+                    !user.ativo -> logout()
+                    isExpired(user.validade) -> logout()
+                }
+            }
+
+            override fun onCancelled(error: DatabaseError) {
+                // Não desloga em erro de conexão; o onResume do MainActivity tenta de novo
+            }
+        }
+
+        db.orderByChild("usuario").equalTo(usuario)
+            .addValueEventListener(listenerUsuario!!)
+    }
+
+    private fun pararObservacao() {
+        val usuario = prefs.getString("usuario", null)
+        listenerUsuario?.let { listener ->
+            if (!usuario.isNullOrEmpty()) {
+                db.orderByChild("usuario").equalTo(usuario)
+                    .removeEventListener(listener)
+            }
+        }
+        listenerUsuario = null
+    }
+
+    // ------------------------------------------------------------------
+    // Logout
+    // ------------------------------------------------------------------
     fun logout() {
+        pararObservacao()
         prefs.edit().clear().commit()
         _uiState.update {
             it.copy(
@@ -119,6 +170,9 @@ class LoginViewModel @Inject constructor(
         }
     }
 
+    // ------------------------------------------------------------------
+    // Helpers
+    // ------------------------------------------------------------------
     private fun isExpired(validade: String): Boolean {
         return try {
             val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
@@ -139,5 +193,10 @@ class LoginViewModel @Inject constructor(
         } catch (e: Exception) {
             validade
         }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        pararObservacao()
     }
 }
