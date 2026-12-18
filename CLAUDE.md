@@ -1,4 +1,4 @@
-# OpenStream
+# BragaFlix
 
 Native Android app for discovering and streaming movies, series and anime. Metadata comes from TMDB;
 streams come from source extensions listed in a JSON catalog. Anime gets dedicated rows and handling
