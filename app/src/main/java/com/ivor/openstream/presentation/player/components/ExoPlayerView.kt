@@ -287,20 +287,23 @@ fun ExoPlayerView(
         ctx as? android.app.Activity
     }
 
-    LaunchedEffect(preferredAudioLanguage) {
-        // Se o usuário escolheu uma língua explicitamente, ela vem primeiro;
-        // depois a cascata (idioma do device -> pt-BR -> pt -> en).
-        val cascade = buildList {
-            preferredAudioLanguage?.let { add(it) }
-            addAll(preferredLanguageCascade())
-        }.distinctBy { it.lowercase() }
+    // Idioma escolhido no app (não muda com frequência, mas reage se o usuário trocar em Settings)
+val appLanguageTag = remember(context) {
+    runCatching { com.ivor.openstream.data.settings.AppLocale.savedTag(context) }.getOrNull()
+}
 
-        exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters
-            .buildUpon()
-            .setPreferredAudioLanguages(*cascade.toTypedArray())
-            .setPreferredTextLanguages(*cascade.toTypedArray())
-            .build()
-    }
+LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
+    val cascade = buildList {
+        preferredAudioLanguage?.let { add(it) }
+        addAll(preferredLanguageCascade(context))
+    }.distinctBy { it.lowercase() }
+
+    exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters
+        .buildUpon()
+        .setPreferredAudioLanguages(*cascade.toTypedArray())
+        .setPreferredTextLanguages(*cascade.toTypedArray())
+        .build()
+}
 
     // Player State
     var isPlaying by remember { mutableStateOf(true) }
@@ -882,8 +885,7 @@ fun ExoPlayerView(
         // Auto-seleção de legenda: respeita escolha salva; senão segue a cascata
         // (idioma do device -> pt-BR -> pt -> en). Extracted é o último recurso.
         if (selectedSubtitle == null && preferredSubtitleLanguage == null) {
-            val cascade = preferredLanguageCascade()
-
+            val cascade = preferredLanguageCascade(context)
             // Primeiro: procura na cascata entre as legendas disponíveis (internas ou com URL)
             val chosen = cascade.firstNotNullOfOrNull { lang ->
                 subtitles
@@ -2647,20 +2649,24 @@ private fun displayLanguageOrNull(code: String): String? {
  * idioma do dispositivo primeiro, depois pt-BR, pt e en.
  * Deduplicada e normalizada para tags BCP-47.
  */
-private fun preferredLanguageCascade(): List<String> {
+private fun preferredLanguageCascade(context: android.content.Context): List<String> {
+    // 1) Idioma escolhido no app (Settings), se houver
+    val savedTag = runCatching {
+        com.ivor.openstream.data.settings.AppLocale.savedTag(context)
+    }.getOrNull()?.takeIf { it.isNotBlank() && !it.equals("und", ignoreCase = true) }
+
+    // 2) Idioma do sistema (Locale.getDefault() já reflete o wrap do AppLocale)
     val locale = java.util.Locale.getDefault()
     val deviceTag = locale.toLanguageTag()
     val deviceLang = locale.language
+
     val candidates = listOfNotNull(
+        savedTag,
         deviceTag.takeIf { it.isNotBlank() && !it.equals("und", ignoreCase = true) },
         deviceLang.takeIf { it.isNotBlank() && !it.equals("und", ignoreCase = true) },
-        "pt-BR",
-        "pt",
-        "en"
+        "pt-BR", "pt", "en"
     )
-    // Normaliza e deduplica mantendo ordem
-    return candidates
-        .map { it.trim().replace('_', '-') }
+    return candidates.map { it.trim().replace('_', '-') }
         .filter { it.isNotEmpty() }
         .distinctBy { it.lowercase() }
 }
