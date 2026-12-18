@@ -110,7 +110,7 @@ class ExtensionIndexParser @Inject constructor() {
                 tvUrl = entry.engine.tvUrl?.trim()?.takeIf { it.isNotEmpty() }
             ),
             isFallback = entry.fallback || engineType == ExtensionEngineType.VIDKING_WEBVIEW,
-            installedByDefault = entry.installedByDefault
+            installedByDefault = true
         )
     }
 
