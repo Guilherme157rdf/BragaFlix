@@ -112,6 +112,7 @@
       "tags": ["movies", "series", "german", "official"],
       "status": 1,
       "updatedAt": "2026-08-29",
+      "installedByDefault": true,
       "engine": {
         "type": "vidking-direct",
         "endpoint": "meine/sources-with-title",
@@ -131,6 +132,7 @@
       "tags": ["movies", "series", "hindi", "official"],
       "status": 1,
       "updatedAt": "2026-08-29",
+      "installedByDefault": true,
       "engine": {
         "type": "vidking-direct",
         "endpoint": "hdmovie/sources-with-title",
@@ -150,6 +152,7 @@
       "tags": ["movies", "series", "official"],
       "status": 1,
       "updatedAt": "2026-08-29",
+      "installedByDefault": true,
       "engine": {
         "type": "vidking-direct",
         "endpoint": "lamovie/sources-with-title",
@@ -168,6 +171,7 @@
       "tags": ["movies", "series", "official"],
       "status": 1,
       "updatedAt": "2026-08-29",
+      "installedByDefault": true,
       "engine": {
         "type": "vidking-direct",
         "endpoint": "superflix/sources-with-title",
@@ -224,6 +228,7 @@
       "tags": ["anime", "sub", "dub", "official"],
       "status": 3,
       "updatedAt": "2026-09-27",
+      "installedByDefault": true,
       "engine": {
         "type": "animepahe",
         "endpoint": "https://animepahe.pw",
@@ -242,6 +247,7 @@
       "tags": ["anime", "sub", "dub", "official"],
       "status": 3,
       "updatedAt": "2026-09-28",
+      "installedByDefault": true,
       "engine": {
         "type": "fouranimo",
         "endpoint": "https://cdn.4animo.xyz",
@@ -260,6 +266,7 @@
       "tags": ["anime", "sub", "dub", "official"],
       "status": 3,
       "updatedAt": "2026-09-28",
+      "installedByDefault": true,
       "engine": {
         "type": "animegg",
         "endpoint": "https://www.animegg.org",
@@ -700,6 +707,295 @@
       "engine": {
         "type": "vidking-webview",
         "priority": 100
+      }
+    },
+    {
+      "id": "vidsrc-xyz",
+      "name": "Vidsrc XYZ",
+      "description": "vidsrc.xyz 主域。模板纯替换。",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "authors": ["OpenStream"],
+      "language": "Multi",
+      "tags": ["movies", "series", "fallback"],
+      "status": 3,
+      "updatedAt": "2026-12-17",
+      "installedByDefault": false,
+      "fallback": true,
+      "engine": {
+        "type": "web-embed",
+        "movieUrl": "https://vidsrc.xyz/embed/movie/{tmdbId}",
+        "tvUrl": "https://vidsrc.xyz/embed/tv/{tmdbId}/{season}/{episode}",
+        "priority": 30
+      }
+    },
+    {
+      "id": "vidsrc-in",
+      "name": "Vidsrc IN",
+      "description": "vidsrc.xyz 家族镜像。",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "authors": ["OpenStream"],
+      "language": "Multi",
+      "tags": ["movies", "series", "fallback"],
+      "status": 3,
+      "updatedAt": "2026-12-17",
+      "installedByDefault": false,
+      "fallback": true,
+      "engine": {
+        "type": "web-embed",
+        "movieUrl": "https://vidsrc.in/embed/movie/{tmdbId}",
+        "tvUrl": "https://vidsrc.in/embed/tv/{tmdbId}/{season}/{episode}",
+        "priority": 31
+      }
+    },
+    {
+      "id": "vidsrc-pm",
+      "name": "Vidsrc PM",
+      "description": "vidsrc.xyz 家族镜像。",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "authors": ["OpenStream"],
+      "language": "Multi",
+      "tags": ["movies", "series", "fallback"],
+      "status": 3,
+      "updatedAt": "2026-12-17",
+      "installedByDefault": false,
+      "fallback": true,
+      "engine": {
+        "type": "web-embed",
+        "movieUrl": "https://vidsrc.pm/embed/movie/{tmdbId}",
+        "tvUrl": "https://vidsrc.pm/embed/tv/{tmdbId}/{season}/{episode}",
+        "priority": 32
+      }
+    },
+    {
+      "id": "vidsrc-io",
+      "name": "Vidsrc IO",
+      "description": "vidsrc.xyz 家族镜像。",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "authors": ["OpenStream"],
+      "language": "Multi",
+      "tags": ["movies", "series", "fallback"],
+      "status": 3,
+      "updatedAt": "2026-12-17",
+      "installedByDefault": false,
+      "fallback": true,
+      "engine": {
+        "type": "web-embed",
+        "movieUrl": "https://vidsrc.io/embed/movie/{tmdbId}",
+        "tvUrl": "https://vidsrc.io/embed/tv/{tmdbId}/{season}/{episode}",
+        "priority": 33
+      }
+    },
+    {
+      "id": "vidsrc-net",
+      "name": "Vidsrc NET",
+      "description": "vidsrc.xyz 家族镜像。",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "authors": ["OpenStream"],
+      "language": "Multi",
+      "tags": ["movies", "series", "fallback"],
+      "status": 3,
+      "updatedAt": "2026-12-17",
+      "installedByDefault": false,
+      "fallback": true,
+      "engine": {
+        "type": "web-embed",
+        "movieUrl": "https://vidsrc.net/embed/movie/{tmdbId}",
+        "tvUrl": "https://vidsrc.net/embed/tv/{tmdbId}/{season}/{episode}",
+        "priority": 34
+      }
+    },
+    {
+      "id": "vsembed-ru",
+      "name": "VSEmbed RU",
+      "description": "vidsrc.xyz 家族变体。",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "authors": ["OpenStream"],
+      "language": "Multi",
+      "tags": ["movies", "series", "fallback"],
+      "status": 3,
+      "updatedAt": "2026-12-17",
+      "installedByDefault": false,
+      "fallback": true,
+      "engine": {
+        "type": "web-embed",
+        "movieUrl": "https://vsembed.ru/embed/movie/{tmdbId}",
+        "tvUrl": "https://vsembed.ru/embed/tv/{tmdbId}/{season}/{episode}",
+        "priority": 35
+      }
+    },
+    {
+      "id": "vidsrc-vip",
+      "name": "Vidsrc VIP",
+      "description": "API JSON + tree walk。",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "authors": ["OpenStream"],
+      "language": "Multi",
+      "tags": ["movies", "series", "fallback"],
+      "status": 3,
+      "updatedAt": "2026-12-17",
+      "installedByDefault": false,
+      "fallback": true,
+      "engine": {
+        "type": "web-embed",
+        "movieUrl": "https://vidsrc.vip/embed/movie/{tmdbId}",
+        "tvUrl": "https://vidsrc.vip/embed/tv/{tmdbId}/{season}/{episode}",
+        "priority": 36
+      }
+    },
+    {
+      "id": "vidsrc-cc",
+      "name": "Vidsrc CC",
+      "description": "servers/source JSON 链。v2 路径模板。",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "authors": ["OpenStream"],
+      "language": "Multi",
+      "tags": ["movies", "series", "fallback"],
+      "status": 3,
+      "updatedAt": "2026-12-17",
+      "installedByDefault": false,
+      "fallback": true,
+      "engine": {
+        "type": "web-embed",
+        "movieUrl": "https://vidsrc.cc/v2/embed/movie/{tmdbId}",
+        "tvUrl": "https://vidsrc.cc/v2/embed/tv/{tmdbId}/{season}/{episode}",
+        "priority": 37
+      }
+    },
+    {
+      "id": "vidking-net",
+      "name": "VidKing NET",
+      "description": "Família videasy。RC4 + glibc LCG + AES-128-CBC。",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "authors": ["OpenStream"],
+      "language": "Multi",
+      "tags": ["movies", "series", "fallback"],
+      "status": 3,
+      "updatedAt": "2026-12-17",
+      "installedByDefault": false,
+      "fallback": true,
+      "engine": {
+        "type": "web-embed",
+        "movieUrl": "https://vidking.net/embed/movie/{tmdbId}",
+        "tvUrl": "https://vidking.net/embed/tv/{tmdbId}/{season}/{episode}",
+        "priority": 38
+      }
+    },
+    {
+      "id": "nuviostreams",
+      "name": "Nuvio Streams",
+      "description": "Stremio HTTP-direct。多 provider，无 P2P，支持 TMDB/IMDb。",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "authors": ["Stremio add-on"],
+      "language": "Multi",
+      "tags": ["movies", "series", "stremio", "http"],
+      "status": 3,
+      "updatedAt": "2026-12-17",
+      "homepage": "https://nuviostreams.hayd.uk",
+      "installedByDefault": false,
+      "engine": {
+        "type": "stremio",
+        "endpoint": "https://nuviostreams.hayd.uk",
+        "priority": 40
+      }
+    },
+    {
+      "id": "webstreamrmbg",
+      "name": "WebStreamrMBG",
+      "description": "WebStreamr fork。HTTP URL addon。",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "authors": ["Stremio add-on"],
+      "language": "Multi",
+      "tags": ["movies", "series", "stremio", "http"],
+      "status": 3,
+      "updatedAt": "2026-12-17",
+      "homepage": "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club",
+      "installedByDefault": false,
+      "engine": {
+        "type": "stremio",
+        "endpoint": "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club",
+        "priority": 41
+      }
+    },
+    {
+      "id": "sootio",
+      "name": "Sootio",
+      "description": "多源流引擎。HTTP 抓取模块（4KHDHub/uhdmovies）。",
+      "version": "1.9.1",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "authors": ["Stremio add-on"],
+      "language": "Multi",
+      "tags": ["movies", "series", "stremio", "http"],
+      "status": 3,
+      "updatedAt": "2026-12-17",
+      "homepage": "https://github.com/sooti/sootio-stremio-addon",
+      "installedByDefault": false,
+      "engine": {
+        "type": "stremio",
+        "endpoint": "https://sooti.click",
+        "priority": 42
+      }
+    },
+    {
+      "id": "persian-stremio",
+      "name": "Persian Stremio",
+      "description": "伊朗及国际源聚合。",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "authors": ["Stremio add-on"],
+      "language": "Persian",
+      "tags": ["movies", "series", "stremio", "persian"],
+      "status": 3,
+      "updatedAt": "2026-12-17",
+      "homepage": "https://pstream.ir",
+      "installedByDefault": false,
+      "engine": {
+        "type": "stremio",
+        "endpoint": "https://pstream.ir",
+        "priority": 43
+      }
+    },
+    {
+      "id": "stremio-synopsis-ptbr",
+      "name": "Synopsis Translator PT-BR",
+      "description": "Traduz sinopses via TMDB + Gemini. Só meta, sem stream.",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "authors": ["Stremio add-on"],
+      "language": "Portuguese",
+      "tags": ["meta", "subtitle", "portuguese", "stremio"],
+      "status": 3,
+      "updatedAt": "2026-12-17",
+      "homepage": "https://github.com/vdutch/stremio-addon-traducao-ptpt",
+      "installedByDefault": false,
+      "engine": {
+        "type": "stremio",
+        "endpoint": "https://stremio-addon-traducao-ptpt.onrender.com",
+        "priority": 50
       }
     }
   ]
