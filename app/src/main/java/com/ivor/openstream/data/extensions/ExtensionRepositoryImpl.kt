@@ -5,6 +5,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import androidx.annotation.StringRes
 import com.ivor.openstream.R
+import com.ivor.openstream.data.settings.AppLocale
 import com.ivor.openstream.domain.model.ExtensionCatalog
 import com.ivor.openstream.domain.model.ExtensionManifest
 import com.ivor.openstream.domain.model.ExtensionRepo
@@ -325,9 +326,11 @@ class ExtensionRepositoryImpl @Inject constructor(
         val installs = store.installs()
         val usage = store.usage()
         val order = store.sourceOrder().withIndex().associate { (index, key) -> key to index }
-        // The user's ranking first; the rest by the catalog's priority, as before ranking existed.
+        val preferredLanguages = AppLocale.preferredCascade(context)
+        // The user's ranking first; then the user's language, then the catalog's priority.
         val ranked = manifests.sortedWith(
             compareBy<ExtensionManifest> { order[it.key] ?: Int.MAX_VALUE }
+                .thenBy { AppLocale.languageRank(AppLocale.manifestLanguageHint(it), preferredLanguages) }
                 .thenBy { it.engine.priority }
                 .thenBy { it.name.lowercase() }
         )

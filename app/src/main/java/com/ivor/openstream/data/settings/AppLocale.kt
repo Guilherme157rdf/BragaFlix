@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.os.Build
 import android.os.LocaleList
+import com.ivor.openstream.domain.model.ExtensionManifest
 import java.util.Locale
 
 /**
@@ -110,5 +111,94 @@ object AppLocale {
         } else {
             activity.recreate()
         }
+    }
+
+    private val LANGUAGE_NAME_TO_TAG = mapOf(
+        "portuguese" to "pt",
+        "english" to "en",
+        "spanish" to "es",
+        "french" to "fr",
+        "german" to "de",
+        "italian" to "it",
+        "hindi" to "hi",
+        "japanese" to "ja",
+        "korean" to "ko",
+        "russian" to "ru",
+        "ukrainian" to "uk",
+        "chinese" to "zh",
+        "arabic" to "ar"
+    )
+
+    /**
+     * Language cascade for audio and subtitles: the app language picked in Settings first,
+     * then the device locale, then pt-BR, pt and en. Normalized to BCP-47 and deduped.
+     */
+    fun preferredCascade(context: Context? = null): List<String> {
+        val savedTag = context?.let { savedTag(it) }
+            ?.takeIf { it.isNotBlank() && !it.equals("und", ignoreCase = true) }
+        val locale = Locale.getDefault()
+        val deviceTag = locale.toLanguageTag()
+        val deviceLang = locale.language
+        val candidates = listOfNotNull(
+            savedTag,
+            deviceTag.takeIf { it.isNotBlank() && !it.equals("und", ignoreCase = true) },
+            deviceLang.takeIf { it.isNotBlank() && !it.equals("und", ignoreCase = true) },
+            "pt-BR",
+            "pt",
+            "en"
+        )
+        return candidates
+            .map { it.trim().replace('_', '-') }
+            .filter { it.isNotEmpty() }
+            .distinctBy { it.lowercase() }
+    }
+
+    /** BCP-47 tag for a language name/tag; "" for `Multi` (matches any language), null if unknown. */
+    private fun languageTag(raw: String): String? {
+        val lowered = raw.trim().lowercase()
+        if (lowered.isEmpty() || lowered == "und") return null
+        if (lowered == "multi") return ""
+        LANGUAGE_NAME_TO_TAG[lowered]?.let { return it }
+        val tag = runCatching { Locale.forLanguageTag(lowered.replace('_', '-')).toLanguageTag() }
+            .getOrNull()
+            ?.lowercase()
+        return tag?.takeIf { it.isNotBlank() && it != "und" }
+    }
+
+    /** Position of [raw] in [cascade] (0 is best); `Multi` scores 0, unknown/no match is last. */
+    fun languageRank(raw: String?, cascade: List<String>): Int {
+        if (raw.isNullOrBlank() || cascade.isEmpty()) return Int.MAX_VALUE
+        val tag = languageTag(raw) ?: return Int.MAX_VALUE
+        if (tag.isEmpty()) return 0
+        val tagIso = iso3(tag)
+        cascade.forEachIndexed { index, preferred ->
+            val p = preferred.trim().lowercase()
+            if (tag == p || tag.startsWith("$p-") || p.startsWith("$tag-") || (tagIso != null && iso3(p) == tagIso)) {
+                return index
+            }
+        }
+        return Int.MAX_VALUE
+    }
+
+    /** ISO 639-2 code (`pt`, `pt-BR`, `pt_BR` all become `por`) so 2- and 3-letter tags agree. */
+    private fun iso3(tag: String): String? =
+        runCatching { Locale.forLanguageTag(tag.replace('_', '-')).isO3Language }
+            .getOrNull()
+            ?.takeIf { it.isNotBlank() && it != "und" }
+
+    /** Strongest language signal an extension manifest declares, or `Multi`. */
+    fun manifestLanguageHint(manifest: ExtensionManifest): String {
+        val engine = manifest.engine
+        val signals = listOfNotNull(
+            engine.language,
+            engine.qualityFilter,
+            manifest.language,
+            manifest.tags.firstOrNull { tag ->
+                val t = tag.trim().lowercase()
+                t != "multi" && languageTag(t) != null
+            }
+        )
+        return signals.firstOrNull { it.isNotBlank() && !it.trim().equals("multi", ignoreCase = true) }
+            ?.trim() ?: "Multi"
     }
 }

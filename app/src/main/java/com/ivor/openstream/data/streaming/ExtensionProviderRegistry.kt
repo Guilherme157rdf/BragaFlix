@@ -22,6 +22,7 @@ import com.ivor.openstream.data.streaming.providers.WebEmbedResolver
 import com.ivor.openstream.data.streaming.providers.WebEmbedSpec
 import com.ivor.openstream.domain.model.ExtensionEngineType
 import com.ivor.openstream.domain.model.ExtensionManifest
+import com.ivor.openstream.data.settings.AppLocale
 import com.ivor.openstream.domain.model.MarketplaceExtension
 import com.ivor.openstream.domain.model.MediaIdentity
 import com.ivor.openstream.domain.model.SourceOrigin
@@ -42,7 +43,9 @@ class ExtensionStreamProvider(
     /** The extension's manifest version; a different one may find different streams. */
     val versionCode: Int = 0,
     /** Stamped on every server this provider finds, so the player can say where it came from. */
-    val origin: SourceOrigin? = null
+    val origin: SourceOrigin? = null,
+    /** Language declared by the extension's manifest, or `Multi`. */
+    val languageHint: String = "Multi"
 ) : StreamProvider {
     override val id: String = delegate.id
     override val displayName: String = delegate.displayName
@@ -98,6 +101,7 @@ class ExtensionProviderRegistry @Inject constructor(
                     delegate = delegate,
                     priority = position,
                     versionCode = extension.manifest.versionCode,
+                    languageHint = AppLocale.manifestLanguageHint(extension.manifest),
                     origin = SourceOrigin(
                         extensionName = extension.manifest.name,
                         repoName = repo?.name.orEmpty(),

@@ -1,12 +1,15 @@
 package com.ivor.openstream.data.streaming
 
+import android.content.Context
 import android.content.SharedPreferences
 import com.ivor.openstream.domain.model.MediaIdentity
 import com.ivor.openstream.domain.model.ServerResolution
 import com.ivor.openstream.domain.model.VideoServer
 import com.ivor.openstream.domain.repository.StreamingRepository
+import dagger.hilt.android.qualifiers.ApplicationContext
 import android.util.Log
 import com.ivor.openstream.data.playback.StreamDataGuard
+import com.ivor.openstream.data.settings.AppLocale
 import com.ivor.openstream.data.settings.AppSettingsStore
 import com.ivor.openstream.data.settings.SourceSearchMode
 import kotlinx.coroutines.CancellationException
@@ -42,7 +45,8 @@ class StreamingRepositoryImpl @Inject constructor(
     private val preferences: SharedPreferences,
     private val appSettings: AppSettingsStore,
     private val streamCache: ResolvedStreamCache,
-    private val dataGuard: StreamDataGuard
+    private val dataGuard: StreamDataGuard,
+    @ApplicationContext private val context: Context
 ) : StreamingRepository {
     private val consecutiveFailures = ConcurrentHashMap<String, Int>()
 
@@ -79,6 +83,8 @@ class StreamingRepositoryImpl @Inject constructor(
     ): Flow<ServerResolution> = channelFlow {
         val installedProviders = withContext(Dispatchers.IO) { providerRegistry.activeProviders() }
         val providerPriorities = installedProviders.associate { it.id to it.priority }
+        val languageHints = installedProviders.associate { it.id to it.languageHint }
+        val preferredLanguages = AppLocale.preferredCascade(context)
         val inOrder = appSettings.current.sourceSearchMode == SourceSearchMode.IN_ORDER
         val cacheable = preferLastWorking && !includeFallbacks
         val sources = sourcesFingerprint(installedProviders, inOrder)
@@ -93,7 +99,9 @@ class StreamingRepositoryImpl @Inject constructor(
                             providerPriorities = providerPriorities,
                             preferredServerId = preferences.getString(preferenceKey(identity), null),
                             providerFirst = inOrder,
-                            qualityCapHeight = appSettings.current.streamMaxHeight
+                            qualityCapHeight = appSettings.current.streamMaxHeight,
+                            languageHints = languageHints,
+                            preferredLanguages = preferredLanguages
                         )
                     )
                 )
@@ -170,7 +178,9 @@ class StreamingRepositoryImpl @Inject constructor(
                             providerPriorities = providerPriorities,
                             preferredServerId = preferredServerId,
                             providerFirst = inOrder,
-                            qualityCapHeight = appSettings.current.streamMaxHeight
+                            qualityCapHeight = appSettings.current.streamMaxHeight,
+                            languageHints = languageHints,
+                            preferredLanguages = preferredLanguages
                         )
                     }
                 },

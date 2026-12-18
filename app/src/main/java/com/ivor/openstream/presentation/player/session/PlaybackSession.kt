@@ -61,6 +61,7 @@ import com.ivor.openstream.data.settings.VideoShaderCustomization
 import com.ivor.openstream.data.local.entity.LOCAL_MEDIA_TYPE
 import com.ivor.openstream.data.playback.VolumeBooster
 import com.ivor.openstream.data.remote.model.SubtitleDto
+import com.ivor.openstream.data.settings.AppLocale
 import com.ivor.openstream.data.settings.AppSettingsStore
 import com.ivor.openstream.data.streaming.DownloadRequestHeaderStore
 import com.ivor.openstream.data.streaming.BROWSER_USER_AGENT
@@ -600,7 +601,7 @@ class PlaybackSession @Inject constructor(
     }
 
     private fun codecPreferences() = DefaultTrackSelector.Parameters.Builder()
-        .setPreferredTextLanguage("en")
+        .setPreferredTextLanguages(*AppLocale.preferredCascade(context).toTypedArray())
         .setSelectUndeterminedTextLanguage(true)
         // No HEVC decoder: prefer H.264 variants so a source never picks an unplayable track.
         .apply { if (!deviceDecoders.supportsHevc) setPreferredVideoMimeType(MimeTypes.VIDEO_H264) }

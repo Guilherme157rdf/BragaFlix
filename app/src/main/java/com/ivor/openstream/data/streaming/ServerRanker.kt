@@ -1,5 +1,6 @@
 package com.ivor.openstream.data.streaming
 
+import com.ivor.openstream.data.settings.AppLocale
 import com.ivor.openstream.domain.model.StreamQuality
 import com.ivor.openstream.domain.model.VideoServer
 
@@ -12,13 +13,17 @@ internal object ServerRanker {
         /** The user's source order before quality ("search in my order"); otherwise quality first. */
         providerFirst: Boolean = false,
         /** Streaming quality cap in pixels; 0 or Int.MAX_VALUE means no cap. */
-        qualityCapHeight: Int = Int.MAX_VALUE
+        qualityCapHeight: Int = Int.MAX_VALUE,
+        /** Language declared by each provider's manifest, keyed by provider id. */
+        languageHints: Map<String, String> = emptyMap(),
+        /** The user's language cascade, best first (see [AppLocale.preferredCascade]). */
+        preferredLanguages: List<String> = emptyList()
     ): List<VideoServer> {
         val merged = linkedMapOf<String, VideoServer>()
         (existing + incoming).forEach { candidate ->
             val key = candidate.url.substringBefore('#')
             val current = merged[key]
-            if (current == null || compare(candidate, current, providerPriorities, providerFirst, qualityCapHeight) < 0) {
+            if (current == null || compare(candidate, current, providerPriorities, providerFirst, qualityCapHeight, languageHints, preferredLanguages) < 0) {
                 merged[key] = candidate
             }
         }
@@ -27,7 +32,7 @@ internal object ServerRanker {
             when {
                 left.id == preferredServerId && right.id != preferredServerId -> -1
                 right.id == preferredServerId && left.id != preferredServerId -> 1
-                else -> compare(left, right, providerPriorities, providerFirst, qualityCapHeight)
+                else -> compare(left, right, providerPriorities, providerFirst, qualityCapHeight, languageHints, preferredLanguages)
             }
         }
             // Source lists key their rows by id and crash on a repeat, so a provider that hands out
@@ -54,7 +59,9 @@ internal object ServerRanker {
         right: VideoServer,
         providerPriorities: Map<String, Int>,
         providerFirst: Boolean,
-        qualityCapHeight: Int
+        qualityCapHeight: Int,
+        languageHints: Map<String, String>,
+        preferredLanguages: List<String>
     ): Int {
         val provider = (providerPriorities[left.providerId] ?: Int.MAX_VALUE)
             .compareTo(providerPriorities[right.providerId] ?: Int.MAX_VALUE)
@@ -66,6 +73,17 @@ internal object ServerRanker {
         if (leftFits != rightFits) return if (leftFits) -1 else 1
         val quality = right.quality.rank.compareTo(left.quality.rank)
         if (quality != 0) return quality
+        // Prefer the server in the user's language cascade (explicit audio language first,
+        // then the provider manifest's declared language).
+        val leftLanguage = AppLocale.languageRank(
+            left.audioLanguage?.takeIf { it.isNotBlank() } ?: languageHints[left.providerId],
+            preferredLanguages
+        )
+        val rightLanguage = AppLocale.languageRank(
+            right.audioLanguage?.takeIf { it.isNotBlank() } ?: languageHints[right.providerId],
+            preferredLanguages
+        )
+        if (leftLanguage != rightLanguage) return leftLanguage.compareTo(rightLanguage)
         val audio = right.audio.rank.compareTo(left.audio.rank)
         if (audio != 0) return audio
         if (provider != 0) return provider
