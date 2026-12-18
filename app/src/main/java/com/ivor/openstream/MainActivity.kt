@@ -190,6 +190,29 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    // === BACKUP: revalida sessão ao voltar ao primeiro plano ===
+    override fun onResume() {
+        super.onResume()
+
+        // Backup do listener em tempo real: revalida a sessão ao voltar ao primeiro plano.
+        val prefs = getSharedPreferences("bragaflix_auth", Context.MODE_PRIVATE)
+        val usuario = prefs.getString("usuario", null) ?: return
+        val validade = prefs.getString("validade", null) ?: return
+
+        val sdf = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault())
+        val expirada = try {
+            sdf.parse(validade)?.before(java.util.Date()) ?: true
+        } catch (e: Exception) {
+            true
+        }
+
+        if (expirada) {
+            prefs.edit().clear().commit()
+            recreate()
+        }
+    }
+    // ========================================================
+
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         // A dialog, sheet, the keyboard or recents brought the bars back; put them away again.
