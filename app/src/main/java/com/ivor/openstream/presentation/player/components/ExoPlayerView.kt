@@ -288,9 +288,17 @@ fun ExoPlayerView(
     }
 
     LaunchedEffect(preferredAudioLanguage) {
+        // Se o usuário escolheu uma língua explicitamente, ela vem primeiro;
+        // depois a cascata (idioma do device -> pt-BR -> pt -> en).
+        val cascade = buildList {
+            preferredAudioLanguage?.let { add(it) }
+            addAll(preferredLanguageCascade())
+        }.distinctBy { it.lowercase() }
+
         exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters
             .buildUpon()
-            .setPreferredAudioLanguage(preferredAudioLanguage)
+            .setPreferredAudioLanguages(*cascade.toTypedArray())
+            .setPreferredTextLanguages(*cascade.toTypedArray())
             .build()
     }
 
@@ -871,24 +879,47 @@ fun ExoPlayerView(
             selectedQuality = qualityOptions.firstOrNull()
         }
 
-        // Auto-select extracted subtitle if none selected, unless the user has a remembered choice.
+        // Auto-seleção de legenda: respeita escolha salva; senão segue a cascata
+        // (idioma do device -> pt-BR -> pt -> en). Extracted é o último recurso.
         if (selectedSubtitle == null && preferredSubtitleLanguage == null) {
-            val extracted = subtitles.find { it.label == "English (Extracted)" }
-            if (extracted != null) {
-                Log.i("PlayerSubtitles", "Auto-selecting extracted subtitle: ${extracted.label}")
-                selectedSubtitle = extracted
-                
-                // Programmatically apply selection if player is ready
-                val override = TrackSelectionOverride(
-                    tracks.groups[extracted.groupIndex].mediaTrackGroup,
-                    listOf(extracted.trackIndex)
-                )
-                exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters
-                    .buildUpon()
-                    .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
-                    .clearOverridesOfType(C.TRACK_TYPE_TEXT)
-                    .addOverride(override)
-                    .build()
+            val cascade = preferredLanguageCascade()
+
+            // Primeiro: procura na cascata entre as legendas disponíveis (internas ou com URL)
+            val chosen = cascade.firstNotNullOfOrNull { lang ->
+                subtitles
+                    .filter { it.language != null && sameLanguage(it.language, lang) }
+                    // Prefere trilha interna (não baixa, fica em sincronia)
+                    .minByOrNull { if (it.trackIndex != -1) 0 else 1 }
+            }
+
+            // Fallback: legenda "English (Extracted)" se nada na cascata existir
+            val fallback = subtitles.find { it.label == "English (Extracted)" }
+
+            val pick = chosen ?: fallback
+
+            if (pick != null) {
+                Log.i("PlayerSubtitles", "Auto-selecting subtitle: ${pick.label} (lang=${pick.language})")
+                selectedSubtitle = pick
+
+                if (pick.trackIndex != -1) {
+                    val override = TrackSelectionOverride(
+                        tracks.groups[pick.groupIndex].mediaTrackGroup,
+                        listOf(pick.trackIndex)
+                    )
+                    exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters
+                        .buildUpon()
+                        .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
+                        .clearOverridesOfType(C.TRACK_TYPE_TEXT)
+                        .addOverride(override)
+                        .build()
+                } else {
+                    // Sideloaded: desliga trilhas internas para não misturar
+                    exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters
+                        .buildUpon()
+                        .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
+                        .clearOverridesOfType(C.TRACK_TYPE_TEXT)
+                        .build()
+                }
             }
         }
     }
@@ -2609,6 +2640,29 @@ private fun displayLanguageOrNull(code: String): String? {
     if (normalized.equals("und", ignoreCase = true)) return null
     val name = java.util.Locale.forLanguageTag(normalized).getDisplayLanguage(java.util.Locale.getDefault())
     return name.takeIf { it.isNotBlank() && !it.equals(normalized, ignoreCase = true) }
+}
+
+/**
+ * Cascata de idiomas preferidos para áudio e legenda:
+ * idioma do dispositivo primeiro, depois pt-BR, pt e en.
+ * Deduplicada e normalizada para tags BCP-47.
+ */
+private fun preferredLanguageCascade(): List<String> {
+    val locale = java.util.Locale.getDefault()
+    val deviceTag = locale.toLanguageTag()
+    val deviceLang = locale.language
+    val candidates = listOfNotNull(
+        deviceTag.takeIf { it.isNotBlank() && !it.equals("und", ignoreCase = true) },
+        deviceLang.takeIf { it.isNotBlank() && !it.equals("und", ignoreCase = true) },
+        "pt-BR",
+        "pt",
+        "en"
+    )
+    // Normaliza e deduplica mantendo ordem
+    return candidates
+        .map { it.trim().replace('_', '-') }
+        .filter { it.isNotEmpty() }
+        .distinctBy { it.lowercase() }
 }
 
 /** Files the player can't read itself (compressed, or behind a download token); loaded on demand. */
