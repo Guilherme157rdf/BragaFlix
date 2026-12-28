@@ -146,7 +146,7 @@ jobs:
         # Optional: without it the build falls back to TMDB's DEMO_KEY,
         # which is heavily rate-limited.
         TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-      run: ./gradlew testReleaseUnitTest --no-daemon --stacktrace
+      run: ./gradlew testDebugUnitTest --no-daemon --stacktrace
 
     - name: Build optimized release APK
       env:
