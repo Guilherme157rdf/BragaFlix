@@ -6,7 +6,12 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.os.Build
 import android.os.LocaleList
+import com.ivor.openstream.data.cache.LanguageChangeBus
 import com.ivor.openstream.domain.model.ExtensionManifest
+import dagger.hilt.EntryPoint
+import dagger.hilt.InstallIn
+import dagger.hilt.android.EntryPointAccessors
+import dagger.hilt.components.SingletonComponent
 import java.util.Locale
 
 /**
@@ -99,6 +104,12 @@ object AppLocale {
                 },
                 app.resources.displayMetrics
             )
+        }
+
+        runCatching {
+            EntryPointAccessors.fromApplication(activity.application, AppLocaleEntryPoint::class.java)
+                .languageChangeBus()
+                .notifyChanged()
         }
 
         // Fresh task: new ViewModels, new activity contexts, no stale strings.
@@ -201,4 +212,10 @@ object AppLocale {
         return signals.firstOrNull { it.isNotBlank() && !it.trim().equals("multi", ignoreCase = true) }
             ?.trim() ?: "Multi"
     }
+}
+
+@EntryPoint
+@InstallIn(SingletonComponent::class)
+interface AppLocaleEntryPoint {
+    fun languageChangeBus(): LanguageChangeBus
 }

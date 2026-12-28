@@ -56,6 +56,8 @@ import com.ivor.openstream.data.images.TmdbImages
 import com.ivor.openstream.data.remote.model.AnimeDetailsDto
 import com.ivor.openstream.data.repository.TitleArt
 import com.ivor.openstream.domain.model.BrowseGenre
+import com.ivor.openstream.domain.model.ContentStatus
+import com.ivor.openstream.domain.model.toContentStatus
 import com.ivor.openstream.presentation.components.ExpressiveMotion
 import com.ivor.openstream.presentation.components.MeltingArtwork
 import com.ivor.openstream.presentation.components.TitleLogo
@@ -186,10 +188,13 @@ private fun DetailsFacts(details: AnimeDetailsDto, isMovie: Boolean, modifier: M
 
 /** What TMDB's status means to someone deciding whether to start a series. */
 @Composable
-internal fun AnimeDetailsDto.friendlyStatus(): String? = when (status) {
-    "Returning Series", "In Production", "Planned", "Pilot" -> stringResource(R.string.series_going)
-    "Ended" -> stringResource(R.string.series_finished)
-    "Canceled" -> stringResource(R.string.status_cancelled)
+internal fun AnimeDetailsDto.friendlyStatus(): String? = when (status.toContentStatus()) {
+    ContentStatus.RETURNING,
+    ContentStatus.IN_PRODUCTION,
+    ContentStatus.PLANNED,
+    ContentStatus.PILOT -> stringResource(R.string.series_going)
+    ContentStatus.ENDED -> stringResource(R.string.series_finished)
+    ContentStatus.CANCELED -> stringResource(R.string.status_cancelled)
     else -> null
 }
 

@@ -2,6 +2,8 @@ package com.ivor.openstream.data.repository
 
 import android.content.SharedPreferences
 import android.content.res.Resources
+import com.ivor.openstream.data.cache.CachedCatalog
+import com.ivor.openstream.data.cache.CatalogMemoryCache
 import com.ivor.openstream.data.remote.TmdbApi
 import com.ivor.openstream.data.remote.model.AnimeDetailsDto
 import com.ivor.openstream.data.remote.model.AnimeDto
@@ -19,7 +21,6 @@ import com.ivor.openstream.domain.model.StreamingService
 import com.ivor.openstream.di.NetworkModule
 import kotlinx.coroutines.awaitAll
 import java.util.Locale
-import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Named
 
@@ -30,13 +31,11 @@ class AnimeRepositoryImpl @Inject constructor(
     private val sharedPreferences: SharedPreferences,
     private val json: Json,
     private val kids: KidsContentFilter,
-    private val appSettings: AppSettingsStore
+    private val appSettings: AppSettingsStore,
+    private val catalogCache: CatalogMemoryCache
 ) : AnimeRepository {
 
     private val HISTORY_KEY = "watch_history_list"
-
-    /** Home's lists as last built, filtered for the profile; the HTTP cache keeps the raw answers on disk. */
-    private val catalogCache = ConcurrentHashMap<String, CachedCatalog>()
 
     override suspend fun getPopularAnime(page: Int): Result<List<AnimeDto>> = runCatching {
         api.getPopularAnime(page = page).results
@@ -57,12 +56,12 @@ class AnimeRepositoryImpl @Inject constructor(
     override suspend fun getCatalog(catalog: AnimeCatalog, forceRefresh: Boolean): Result<List<AnimeDto>> {
         // Kids profiles get their own filtered copy of each list.
         val key = catalogKey(catalog)
-        val cached = catalogCache[key]
+        val cached = catalogCache.get(key)
         val age = cached?.let { System.currentTimeMillis() - it.savedAt }
         if (!forceRefresh && age != null && age in 0L until CATALOG_TTL_MS) return Result.success(cached.items)
         return fetchCatalog(catalog, if (forceRefresh) freshApi else api)
             .onSuccess { items ->
-                catalogCache[key] = CachedCatalog(System.currentTimeMillis(), items)
+                catalogCache.put(key, CachedCatalog(System.currentTimeMillis(), items))
                 // Lists used to be kept here; the HTTP cache holds them now.
                 if (sharedPreferences.contains(key)) sharedPreferences.edit().remove(key).apply()
             }
@@ -138,12 +137,12 @@ class AnimeRepositoryImpl @Inject constructor(
     override suspend fun getServiceCatalog(service: StreamingService, forceRefresh: Boolean): Result<List<AnimeDto>> {
         val region = watchRegion()
         val key = (if (kids.isActive) "service_kids_" else "service_") + "${service.name}_$region"
-        val cached = catalogCache[key]
+        val cached = catalogCache.get(key)
         if (!forceRefresh && cached != null && System.currentTimeMillis() - cached.savedAt in 0L until CATALOG_TTL_MS) {
             return Result.success(cached.items)
         }
         return fetchServiceCatalog(service, region, if (forceRefresh) freshApi else api)
-            .onSuccess { items -> catalogCache[key] = CachedCatalog(System.currentTimeMillis(), items) }
+            .onSuccess { items -> catalogCache.put(key, CachedCatalog(System.currentTimeMillis(), items)) }
             .recoverCatching { error -> cached?.items ?: throw error }
     }
 
@@ -332,9 +331,6 @@ class AnimeRepositoryImpl @Inject constructor(
     override suspend fun clearWatchHistory() {
         sharedPreferences.edit().remove(HISTORY_KEY).apply()
     }
-
-    @kotlinx.serialization.Serializable
-    private data class CachedCatalog(val savedAt: Long, val items: List<AnimeDto>)
 
     private companion object {
         const val ANIMATION_GENRE = 16

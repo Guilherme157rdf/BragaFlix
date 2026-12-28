@@ -43,7 +43,8 @@ interface TmdbApi {
         @Query("page") page: Int = 1,
         @Query("sort_by") sortBy: String? = null,
         @Query("with_genres") withGenres: String? = null,
-        @Query("with_keywords") withKeywords: String? = null
+        @Query("with_keywords") withKeywords: String? = null,
+        @Query("language") locale: String? = null
     ): TmdbResponse<AnimeDto>
 
     @GET("discover/tv")
@@ -51,96 +52,117 @@ interface TmdbApi {
         @Query("page") page: Int = 1,
         @Query("sort_by") sortBy: String? = null,
         @Query("with_genres") withGenres: String? = null,
-        @Query("with_keywords") withKeywords: String? = null
+        @Query("with_keywords") withKeywords: String? = null,
+        @Query("language") locale: String? = null
     ): TmdbResponse<AnimeDto>
 
     @GET("trending/all/{time_window}")
     suspend fun getTrendingAll(
         @Path("time_window") timeWindow: String = "week",
-        @Query("page") page: Int = 1
+        @Query("page") page: Int = 1,
+        @Query("language") locale: String? = null
     ): TmdbResponse<AnimeDto>
 
     @GET("tv/on_the_air")
-    suspend fun getOnTheAir(@Query("page") page: Int = 1): TmdbResponse<AnimeDto>
+    suspend fun getOnTheAir(
+        @Query("page") page: Int = 1,
+        @Query("language") locale: String? = null
+    ): TmdbResponse<AnimeDto>
 
     @GET("discover/tv")
-    suspend fun discoverTvWith(@QueryMap filters: Map<String, String>): TmdbResponse<AnimeDto>
+    suspend fun discoverTvWith(
+        @QueryMap filters: Map<String, String>,
+        @Query("language") locale: String? = null
+    ): TmdbResponse<AnimeDto>
 
     @GET("discover/movie")
-    suspend fun discoverMovieWith(@QueryMap filters: Map<String, String>): TmdbResponse<AnimeDto>
+    suspend fun discoverMovieWith(
+        @QueryMap filters: Map<String, String>,
+        @Query("language") locale: String? = null
+    ): TmdbResponse<AnimeDto>
 
     @GET("search/keyword")
     suspend fun searchKeyword(
         @Query("query") query: String,
-        @Query("page") page: Int = 1
+        @Query("page") page: Int = 1,
+        @Query("language") locale: String? = null
     ): TmdbResponse<KeywordDto>
     @GET("discover/tv")
     suspend fun getPopularAnime(
         @Query("page") page: Int = 1,
         @Query("sort_by") sortBy: String = "popularity.desc",
         @Query("with_genres") genres: String = "16", // Animation
-        @Query("with_original_language") language: String = "ja", // Anime usually
-        @Query("with_keywords") keywords: String = "210024|287501" // Optionally specify anime-specific keywords
+        @Query("with_original_language") originalLanguage: String = "ja", // Anime usually
+        @Query("with_keywords") keywords: String = "210024|287501", // Optionally specify anime-specific keywords
+        @Query("language") locale: String? = null
     ): TmdbResponse<AnimeDto>
 
     @GET("trending/tv/{time_window}")
     suspend fun getTrendingAnime(
         @Path("time_window") timeWindow: String = "day",
-        @Query("page") page: Int = 1
+        @Query("page") page: Int = 1,
+        @Query("language") locale: String? = null
     ): TmdbResponse<AnimeDto>
 
     @GET("tv/top_rated")
     suspend fun getTopRatedAnime(
         @Query("page") page: Int = 1,
-        @Query("language") language: String = "en-US"
+        @Query("language") locale: String? = null
     ): TmdbResponse<AnimeDto>
 
     @GET("tv/airing_today")
     suspend fun getAiringTodayAnime(
         @Query("page") page: Int = 1,
-        @Query("language") language: String = "en-US",
-        @Query("timezone") timezone: String = "America/New_York"
+        @Query("timezone") timezone: String = "America/New_York",
+        @Query("language") locale: String? = null
     ): TmdbResponse<AnimeDto>
 
     @GET("search/multi")
     suspend fun searchMulti(
         @Query("query") query: String,
-        @Query("page") page: Int = 1
+        @Query("page") page: Int = 1,
+        @Query("language") locale: String? = null
     ): TmdbResponse<AnimeDto>
 
     @GET("search/movie")
     suspend fun searchMovie(
         @Query("query") query: String,
-        @Query("page") page: Int = 1
+        @Query("page") page: Int = 1,
+        @Query("language") locale: String? = null
     ): TmdbResponse<AnimeDto>
 
     @GET("search/tv")
     suspend fun searchTv(
         @Query("query") query: String,
-        @Query("page") page: Int = 1
+        @Query("page") page: Int = 1,
+        @Query("language") locale: String? = null
     ): TmdbResponse<AnimeDto>
 
     @GET("tv/{id}")
     suspend fun getAnimeDetails(
         @Path("id") id: Int,
-        @Query("append_to_response") appendToResponse: String? = "videos"
+        @Query("append_to_response") appendToResponse: String? = "videos",
+        @Query("language") locale: String? = null
     ): AnimeDetailsDto
 
     @GET("movie/{id}")
     suspend fun getMovieDetails(
         @Path("id") id: Int,
-        @Query("append_to_response") appendToResponse: String? = "videos"
+        @Query("append_to_response") appendToResponse: String? = "videos",
+        @Query("language") locale: String? = null
     ): AnimeDetailsDto
 
     @GET("tv/{id}/season/{season_number}")
     suspend fun getSeasonDetails(
         @Path("id") id: Int,
-        @Path("season_number") seasonNumber: Int
+        @Path("season_number") seasonNumber: Int,
+        @Query("language") locale: String? = null
     ): SeasonDetailsDto
 
     @GET("person/{id}")
     suspend fun getPerson(
         @Path("id") id: Int,
-        @Query("append_to_response") appendToResponse: String = "combined_credits"
+        @Query("append_to_response") appendToResponse: String = "combined_credits",
+        @Query("language") locale: String? = null
     ): PersonDto
 }

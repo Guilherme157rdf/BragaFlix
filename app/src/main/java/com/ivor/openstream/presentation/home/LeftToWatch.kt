@@ -1,7 +1,9 @@
 package com.ivor.openstream.presentation.home
 
 import com.ivor.openstream.data.remote.model.AnimeDetailsDto
+import com.ivor.openstream.domain.model.ContentStatus
 import com.ivor.openstream.domain.model.WatchProgress
+import com.ivor.openstream.domain.model.toContentStatus
 
 /** What TMDB knows about a show that says how far it is to the end. */
 internal data class ShowFacts(
@@ -22,7 +24,7 @@ internal fun AnimeDetailsDto.showFacts(): ShowFacts? {
         lastSeason = last.seasonNumber,
         lastEpisode = last.episodeNumber,
         episodeMinutes = lengthInMinutes(),
-        ended = nextEpisodeToAir == null && (status == "Ended" || status == "Canceled")
+        ended = nextEpisodeToAir == null && status.toContentStatus() in setOf(ContentStatus.ENDED, ContentStatus.CANCELED)
     )
 }
 

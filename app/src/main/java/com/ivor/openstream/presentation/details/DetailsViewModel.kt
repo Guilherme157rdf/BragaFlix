@@ -24,8 +24,10 @@ import com.ivor.openstream.data.repository.CustomListRepository
 import com.ivor.openstream.data.repository.ReminderRepository
 import com.ivor.openstream.data.repository.TitleRatingRepository
 import com.ivor.openstream.data.settings.AppSettingsStore
+import com.ivor.openstream.domain.model.ContentStatus
 import com.ivor.openstream.domain.model.DownloadStatus
 import com.ivor.openstream.domain.model.DownloadTarget
+import com.ivor.openstream.domain.model.toContentStatus
 import com.ivor.openstream.domain.model.MediaIdentity
 import com.ivor.openstream.domain.model.VideoServer
 import com.ivor.openstream.domain.model.WatchProgress
@@ -421,7 +423,11 @@ class DetailsViewModel @Inject constructor(
 
     private fun isUnreleased(details: AnimeDetailsDto): Boolean =
         if (mediaType == "movie") isFuture(details.date)
-        else isFuture(details.firstAirDate) || details.status in setOf("Planned", "In Production", "Pilot")
+        else isFuture(details.firstAirDate) || details.status.toContentStatus() in setOf(
+            ContentStatus.PLANNED,
+            ContentStatus.IN_PRODUCTION,
+            ContentStatus.PILOT
+        )
 
     /** Hands episodes to the app-wide download queue; it keeps going after this screen closes. */
     fun downloadEpisodes(episodes: List<EpisodeDto>) {

@@ -4,11 +4,13 @@ import android.content.Context
 import com.ivor.openstream.BuildConfig
 import com.ivor.openstream.data.cache.CacheBudget
 import com.ivor.openstream.data.cache.ForceRefreshInterceptor
+import com.ivor.openstream.data.cache.LanguageInterceptor
 import com.ivor.openstream.data.cache.MetadataCacheHeadersInterceptor
 import com.ivor.openstream.data.cache.StaleIfErrorInterceptor
 import com.ivor.openstream.data.remote.TmdbApi
 import com.ivor.openstream.data.remote.GithubApi
 import com.ivor.openstream.data.settings.AppDns
+import com.ivor.openstream.data.settings.AppLocale
 import com.ivor.openstream.data.settings.AppSettingsStore
 import dagger.Module
 import dagger.Provides
@@ -76,12 +78,18 @@ object NetworkModule {
      */
     @Provides
     @Singleton
-    fun provideOkHttpClient(authInterceptor: Interceptor, dns: AppDns, cache: Cache): OkHttpClient {
+    fun provideOkHttpClient(
+        authInterceptor: Interceptor,
+        dns: AppDns,
+        cache: Cache,
+        @ApplicationContext context: Context
+    ): OkHttpClient {
         return OkHttpClient.Builder()
             .dns(dns)
             .cache(cache)
             .addInterceptor(authInterceptor)
             .addInterceptor(StaleIfErrorInterceptor())
+            .addInterceptor(LanguageInterceptor(savedTag = { AppLocale.savedTag(context) }))
             .addInterceptor(createLoggingInterceptor(detailed = BuildConfig.DEBUG))
             .addNetworkInterceptor(MetadataCacheHeadersInterceptor())
             .connectTimeout(30, TimeUnit.SECONDS)

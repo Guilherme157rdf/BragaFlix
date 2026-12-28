@@ -26,6 +26,23 @@ class ServerRankerTest {
     }
 
     @Test
+    fun prefersProviderLanguageFromManifestBeforeProviderPriority() {
+        val english = server("english", "en", "https://example.com/en.m3u8", StreamQuality.Q1080)
+        val portuguese = server("portuguese", "pt", "https://example.com/pt.m3u8", StreamQuality.Q1080)
+
+        val ranked = ServerRanker.mergeAndRank(
+            existing = emptyList(),
+            incoming = listOf(english, portuguese),
+            providerPriorities = mapOf("en" to 0, "pt" to 1),
+            preferredServerId = null,
+            languageHints = mapOf("en" to "English", "pt" to "Portuguese"),
+            preferredLanguages = listOf("pt-BR", "pt", "en")
+        )
+
+        assertEquals(listOf("portuguese", "english"), ranked.map { it.id })
+    }
+
+    @Test
     fun promotesLastKnownWorkingServer() {
         val high = server("high", "a", "https://example.com/high.m3u8", StreamQuality.Q1080)
         val preferred = server("preferred", "b", "https://example.com/low.m3u8", StreamQuality.Q720)
