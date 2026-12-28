@@ -136,6 +136,8 @@ android {
             excludes += "META-INF/**/*.version"
             excludes += "META-INF/**/*.md"
             excludes += "META-INF/**/CHANGES"
+            // Coroutines debug-probe instrumentation; never used by a release build.
+            excludes += "DebugProbesKt.bin"
         }
     }
 }
