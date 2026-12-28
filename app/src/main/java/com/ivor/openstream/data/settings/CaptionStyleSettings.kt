@@ -35,6 +35,7 @@ data class CaptionStyleSettings(
         const val MAX_TEXT_SIZE_SP = 32f
 
         const val DEFAULT_VERTICAL_OFFSET = 0f
+        /** Enough to take captions from where they rest to the very edge of the picture. */
         const val MIN_VERTICAL_OFFSET = -0.1f
         const val MAX_VERTICAL_OFFSET = 0.4f
 

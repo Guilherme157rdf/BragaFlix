@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">OpenStream</string>
+    <string name="app_name">BragaFlix</string>
     <string name="download_channel_name">Descargas</string>
     <string name="nav_home">Inicio</string>
     <string name="nav_search">Buscar</string>
@@ -401,8 +401,8 @@
     <string name="st_restored_counts">Restaurado %1$s</string>
     <string name="st_restored_settings">Ajustes restaurados; tu biblioteca ya estaba al día</string>
     <string name="st_could_not_restore">No se pudo restaurar ese archivo</string>
-    <string name="st_not_backup">Esto no es un respaldo de OpenStream</string>
-    <string name="st_backup_newer">Este respaldo es de una versión más nueva de OpenStream</string>
+    <string name="st_not_backup">Esto no es un respaldo de BragaFlix</string>
+    <string name="st_backup_newer">Este respaldo es de una versión más nueva de BragaFlix</string>
     <string name="st_merge_note">Se combina; nada de este dispositivo se borra</string>
     <string name="st_export_diag">Exportar diagnóstico</string>
     <string name="st_diag_hint">Detalles del dispositivo y registro reciente, para informar errores</string>
@@ -427,10 +427,10 @@
     <string name="st_on_device">En este dispositivo</string>
     <string name="st_crash_include">Incluye %1$d informe de fallo</string>
     <string name="st_repo_data_note">Los repositorios traen datos, no código</string>
-    <string name="st_repo_data_body">Una extensión solo elige y configura un resolvedor incluido en OpenStream; una lista externa no puede ejecutar código en tu dispositivo.</string>
+    <string name="st_repo_data_body">Una extensión solo elige y configura un resolvedor incluido en BragaFlix; una lista externa no puede ejecutar código en tu dispositivo.</string>
     <string name="st_source_install_note">Instala al menos una extensión de fuentes o no habrá nada que reproducir.</string>
     <string name="st_extensions_data_only">Las extensiones son solo datos: configuran resolvedores de la app y no ejecutan código.</string>
-    <string name="st_race_note">OpenStream prueba todas las fuentes activas al pulsar Reproducir y se queda con la más rápida.</string>
+    <string name="st_race_note">BragaFlix prueba todas las fuentes activas al pulsar Reproducir y se queda con la más rápida.</string>
     <string name="st_add_repo_hint">Añade un repositorio o complemento de Stremio</string>
     <string name="st_add_repository">Añadir repositorio</string>
     <string name="st_repo_placeholder">Pega un enlace a index.json o al manifest.json de un complemento de Stremio (valen enlaces stremio://)</string>
@@ -497,8 +497,8 @@
     <string name="pf_keep_one">Conserva al menos un perfil</string>
     <string name="pf_this_history">Historial, Seguir viendo y posiciones de este perfil</string>
     <string name="pf_clear_profile_history">Esto borra su historial y puntos de reanudación, incluido Seguir viendo.</string>
-    <string name="pf_welcome">Te damos la bienvenida a OpenStream</string>
-    <string name="pf_thanks">Gracias por probar OpenStream.</string>
+    <string name="pf_welcome">Te damos la bienvenida a BragaFlix</string>
+    <string name="pf_thanks">Gracias por probar BragaFlix.</string>
     <string name="pf_needs_playback">No todo se reproduce aún</string>
     <string name="li_your_lists">Tus listas</string>
     <string name="li_new_list">Nueva lista</string>
@@ -544,9 +544,9 @@
     <string name="up_attention">Atención requerida</string>
     <string name="up_source_code">Código fuente</string>
     <string name="up_website">Sitio web</string>
-    <string name="up_version_format">OpenStream %1$s</string>
-    <string name="we_title">Te damos la bienvenida a OpenStream</string>
-    <string name="we_body">OpenStream prueba todas las fuentes activas al pulsar Reproducir y se queda con la más rápida.</string>
+    <string name="up_version_format">BragaFlix %1$s</string>
+    <string name="we_title">Te damos la bienvenida a BragaFlix</string>
+    <string name="we_body">BragaFlix prueba todas las fuentes activas al pulsar Reproducir y se queda con la más rápida.</string>
     <string name="we_offline_note">Descarga episodios desde la página de cada serie y míralos sin conexión.</string>
     <string name="ps_born">Nacido el %1$s</string>
     <string name="ps_known_for">Conocido por</string>
@@ -567,7 +567,7 @@
     <string name="er_vidking_integrity">El paquete de Vidking no pasó la validación</string>
     <string name="er_vidking_empty">Vidking devolvió un paquete vacío</string>
     <string name="er_subsource_no_token">SubSource no dio token de descarga</string>
-    <string name="er_tmdb_links">OpenStream abre enlaces de películas y series de TMDB</string>
+    <string name="er_tmdb_links">BragaFlix abre enlaces de películas y series de TMDB</string>
     <string name="er_offline_short">Sin conexión</string>
     <string name="er_download_started">Descargando. Lo verás en Descargas.</string>
     <string name="er_downloading_update">Descargando actualización</string>
@@ -709,7 +709,7 @@
     <string name="dl_progress_full">%1$d%% · %2$s de %3$s</string>
     <string name="dl_progress_short">%1$d%% · %2$s</string>
     <string name="dl_saved_suffix">%1$s · se guarda con cada descarga</string>
-    <string name="up_latest_version">OpenStream %1$s es la última versión.</string>
+    <string name="up_latest_version">BragaFlix %1$s es la última versión.</string>
     <string name="up_released_on">Publicado el %1$s</string>
     <string name="up_whats_in">Novedades de %1$s</string>
     <string name="up_starting_download">Iniciando descarga…</string>
@@ -740,7 +740,7 @@
     <string name="st_group_pip">Imagen en imagen</string>
     <string name="st_pip_footer">Reproducir/pausar siempre está en el centro. Android muestra tres botones como máximo.</string>
     <string name="st_crash_include_other">Incluye %1$d informes de fallo</string>
-    <string name="up_version_build">OpenStream %1$s (%2$d)</string>
+    <string name="up_version_build">BragaFlix %1$s (%2$d)</string>
     <string name="cd_rated_format">Nota %1$s sobre 10</string>
 
     <!-- Round 3: delegate-reported leftovers -->
@@ -762,7 +762,6 @@
     <string name="play_episode">Reproducir episodio %1$s</string>
     <string name="coming_date">Llega %1$s</string>
     <string name="coming_soon">Próximamente</string>
-    <string name="play_on_youtube">Reproducir %1$s en YouTube</string>
     <string name="info_released">Estreno</string>
     <string name="info_network">Cadena</string>
     <string name="info_studios">Estudios</string>
@@ -870,7 +869,7 @@
     <string name="dl_save_to_storage_failed">No se pudo guardar en el almacenamiento</string>
     <string name="local_import_files">Importar vídeos</string>
     <string name="local_no_files_title">No hay vídeos locales</string>
-    <string name="local_no_files_body">Importa archivos de vídeo de tu dispositivo para verlos en OpenStream</string>
+    <string name="local_no_files_body">Importa archivos de vídeo de tu dispositivo para verlos en BragaFlix</string>
     <string name="local_file">Vídeo local</string>
     <string name="local_delete_confirm_title">¿Quitar vídeo local?</string>
     <string name="local_delete_confirm_body">Solo sale de esta lista. El archivo sigue en tu dispositivo.</string>
@@ -886,7 +885,7 @@
     <string name="dl_save_in_progress">Ya se está guardando en Descargas</string>
     <string name="dl_storage_permission_needed">Permite el acceso al almacenamiento para guardar vídeos en tu carpeta de descargas</string>
     <string name="dl_save_unsupported">Esta descarga no se puede guardar como un único archivo de vídeo</string>
-    <string name="dl_save_protected">Esta transmisión está protegida y solo se puede reproducir en OpenStream</string>
+    <string name="dl_save_protected">Esta transmisión está protegida y solo se puede reproducir en BragaFlix</string>
     <plurals name="local_import_success">
         <item quantity="one">%1$d vídeo importado</item>
         <item quantity="many">%1$d vídeos importados</item>

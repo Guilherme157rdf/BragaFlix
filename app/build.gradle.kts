@@ -22,14 +22,16 @@ val hasReleaseSigning = listOf(
 
 android {
     namespace = "com.ivor.openstream"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "com.ivor.openstream"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8
-        versionName = "2.4"
+        versionCode = 9
+        versionName = "3.0"
 
         val localProperties = Properties()
         val localPropertiesFile = rootProject.file("local.properties")
@@ -93,7 +95,12 @@ android {
             // Strip dead library resources (AppCompat/Material/Cast/ExoPlayer
             // layouts, drawables and strings the app never uses).
             isShrinkResources = true
+            isDebuggable = false
+            // Without a release keystore, sign the production build with the
+            // automatically generated debug key. The build stays a release
+            // (not debuggable, R8 enabled); only the signing key is the debug one.
             signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

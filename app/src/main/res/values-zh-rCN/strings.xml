@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">OpenStream</string>
+    <string name="app_name">BragaFlix</string>
     <string name="download_channel_name">下载</string>
     <string name="nav_home">首页</string>
     <string name="nav_search">搜索</string>
@@ -401,8 +401,8 @@
     <string name="st_restored_counts">已恢复 %1$s</string>
     <string name="st_restored_settings">已恢复设置；媒体库已是最新</string>
     <string name="st_could_not_restore">无法恢复该文件</string>
-    <string name="st_not_backup">这不是 OpenStream 备份文件</string>
-    <string name="st_backup_newer">此备份来自更新版本的 OpenStream</string>
+    <string name="st_not_backup">这不是 BragaFlix 备份文件</string>
+    <string name="st_backup_newer">此备份来自更新版本的 BragaFlix</string>
     <string name="st_merge_note">合并导入；不会删除此设备上的任何内容</string>
     <string name="st_export_diag">导出诊断信息</string>
     <string name="st_diag_hint">包含设备信息和近期日志，用于提交问题反馈</string>
@@ -422,15 +422,15 @@
     <string name="st_could_not_github">无法连接 GitHub。请检查网络后重试。</string>
     <string name="st_could_not_catalog">无法连接目录</string>
     <string name="st_android_confirm_update">系统将提示您确认更新。历史记录、已保存标题和下载内容将保留。</string>
-    <string name="st_allow_install_note">请先允许 OpenStream 安装更新，然后返回并轻触“安装”。</string>
+    <string name="st_allow_install_note">请先允许 BragaFlix 安装更新，然后返回并轻触“安装”。</string>
     <string name="st_storage_help">存储与帮助</string>
     <string name="st_on_device">在此设备上</string>
     <string name="st_crash_include">包含 %1$d 份崩溃报告</string>
     <string name="st_repo_data_note">仓库仅提供数据，不含代码</string>
-    <string name="st_repo_data_body">扩展仅选用并配置 OpenStream 内置的解析器，第三方列表无法在您的设备上运行代码。</string>
+    <string name="st_repo_data_body">扩展仅选用并配置 BragaFlix 内置的解析器，第三方列表无法在您的设备上运行代码。</string>
     <string name="st_source_install_note">请至少安装一个来源扩展，否则播放时将无可解析的来源。</string>
     <string name="st_extensions_data_only">扩展仅为数据：它们配置随应用提供的解析器，无法运行代码。</string>
-    <string name="st_race_note">按下播放时，OpenStream 会同时请求所有已启用的来源，并保留最快的结果。</string>
+    <string name="st_race_note">按下播放时，BragaFlix 会同时请求所有已启用的来源，并保留最快的结果。</string>
     <string name="st_add_repo_hint">添加仓库或 Stremio 插件</string>
     <string name="st_add_repository">添加仓库</string>
     <string name="st_repo_placeholder">粘贴 index.json 链接，或 Stremio 插件的 manifest.json（也支持 stremio:// 链接）</string>
@@ -497,8 +497,8 @@
     <string name="pf_keep_one">请至少保留一个用户</string>
     <string name="pf_this_history">此用户的历史记录、继续观看和播放进度</string>
     <string name="pf_clear_profile_history">这将清除其观看历史和续播点，包括继续观看。</string>
-    <string name="pf_welcome">欢迎使用 OpenStream</string>
-    <string name="pf_thanks">感谢试用 OpenStream。</string>
+    <string name="pf_welcome">欢迎使用 BragaFlix</string>
+    <string name="pf_thanks">感谢试用 BragaFlix。</string>
     <string name="pf_needs_playback">部分内容暂无法播放</string>
     <string name="li_your_lists">我的列表</string>
     <string name="li_new_list">新建列表</string>
@@ -544,9 +544,9 @@
     <string name="up_attention">需要处理</string>
     <string name="up_source_code">源代码</string>
     <string name="up_website">官方网站</string>
-    <string name="up_version_format">OpenStream %1$s</string>
-    <string name="we_title">欢迎使用 OpenStream</string>
-    <string name="we_body">按下播放时，OpenStream 会同时请求所有已启用的来源，并保留最快的结果。</string>
+    <string name="up_version_format">BragaFlix %1$s</string>
+    <string name="we_title">欢迎使用 BragaFlix</string>
+    <string name="we_body">按下播放时，BragaFlix 会同时请求所有已启用的来源，并保留最快的结果。</string>
     <string name="we_offline_note">从任意剧集页面下载剧集，无网络也能观看。</string>
     <string name="ps_born">出生于 %1$s</string>
     <string name="ps_known_for">代表作</string>
@@ -567,7 +567,7 @@
     <string name="er_vidking_integrity">Vidking 数据完整性校验失败</string>
     <string name="er_vidking_empty">Vidking 返回了空数据</string>
     <string name="er_subsource_no_token">SubSource 未返回下载令牌</string>
-    <string name="er_tmdb_links">OpenStream 可打开 TMDB 电影和电视链接</string>
+    <string name="er_tmdb_links">BragaFlix 可打开 TMDB 电影和电视链接</string>
     <string name="er_offline_short">已离线</string>
     <string name="er_download_started">正在下载。可在“下载”中找到。</string>
     <string name="er_downloading_update">正在下载更新</string>
@@ -709,7 +709,7 @@
     <string name="dl_progress_full">%1$d%% · %2$s/%3$s</string>
     <string name="dl_progress_short">%1$d%% · %2$s</string>
     <string name="dl_saved_suffix">%1$s · 每次下载都会保存</string>
-    <string name="up_latest_version">OpenStream %1$s 已是最新版本。</string>
+    <string name="up_latest_version">BragaFlix %1$s 已是最新版本。</string>
     <string name="up_released_on">发布于 %1$s</string>
     <string name="up_whats_in">%1$s 更新内容</string>
     <string name="up_starting_download">开始下载…</string>
@@ -740,7 +740,7 @@
     <string name="st_group_pip">画中画</string>
     <string name="st_pip_footer">播放/暂停按钮始终居中。Android 最多显示三个按钮。</string>
     <string name="st_crash_include_other">包含 %1$d 份崩溃报告</string>
-    <string name="up_version_build">OpenStream %1$s (%2$d)</string>
+    <string name="up_version_build">BragaFlix %1$s (%2$d)</string>
     <string name="cd_rated_format">评分 %1$s，满分 10 分</string>
 
     <!-- Round 3: 剩余字符串 -->
@@ -762,7 +762,6 @@
     <string name="play_episode">播放第 %1$s 集</string>
     <string name="coming_date">%1$s 播出</string>
     <string name="coming_soon">即将上线</string>
-    <string name="play_on_youtube">在 YouTube 上播放 %1$s</string>
     <string name="info_released">发布</string>
     <string name="info_network">电视台</string>
     <string name="info_studios">制作公司</string>
@@ -870,7 +869,7 @@
     <string name="dl_save_to_storage_failed">无法保存到存储空间</string>
     <string name="local_import_files">导入视频</string>
     <string name="local_no_files_title">没有本地视频</string>
-    <string name="local_no_files_body">从设备导入视频文件，在 OpenStream 中观看</string>
+    <string name="local_no_files_body">从设备导入视频文件，在 BragaFlix 中观看</string>
     <string name="local_file">本地视频</string>
     <string name="local_delete_confirm_title">移除本地视频？</string>
     <string name="local_delete_confirm_body">只会从此列表移除，文件仍保留在设备上。</string>
@@ -886,7 +885,7 @@
     <string name="dl_save_in_progress">正在保存到“下载”文件夹</string>
     <string name="dl_storage_permission_needed">请允许存储访问权限，以便将视频保存到“下载”文件夹</string>
     <string name="dl_save_unsupported">此下载无法保存为单个视频文件</string>
-    <string name="dl_save_protected">此视频流受保护，只能在 OpenStream 中播放</string>
+    <string name="dl_save_protected">此视频流受保护，只能在 BragaFlix 中播放</string>
     <plurals name="local_import_success">
         <item quantity="other">已导入 %1$d 个视频</item>
     </plurals>

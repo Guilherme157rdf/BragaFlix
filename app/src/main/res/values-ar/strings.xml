@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Brand / system -->
-    <string name="app_name">OpenStream</string>
+    <string name="app_name">BragaFlix</string>
     <string name="download_channel_name">التنزيلات</string>
 
     <!-- Bottom navigation / rail -->
@@ -422,8 +422,8 @@
     <string name="st_restored_counts">تمت استعادة %1$s</string>
     <string name="st_restored_settings">تمت استعادة الإعدادات؛ ومكتبتك محدثة بالفعل</string>
     <string name="st_could_not_restore">تعذر استعادة ذلك الملف</string>
-    <string name="st_not_backup">هذه ليست نسخة OpenStream احتياطية</string>
-    <string name="st_backup_newer">هذه النسخة من إصدار أحدث من OpenStream</string>
+    <string name="st_not_backup">هذه ليست نسخة BragaFlix احتياطية</string>
+    <string name="st_backup_newer">هذه النسخة من إصدار أحدث من BragaFlix</string>
     <string name="st_merge_note">تُدمج المحتويات؛ ولا يُحذف شيء من هذا الجهاز</string>
     <string name="st_export_diag">تصدير التشخيص</string>
     <string name="st_diag_hint">تفاصيل الجهاز والسجل الأخير، لتقارير الأخطاء</string>
@@ -443,15 +443,15 @@
     <string name="st_could_not_github">تعذر الوصول إلى GitHub. تحقق من اتصالك وحاول مجددًا.</string>
     <string name="st_could_not_catalog">تعذر الوصول إلى الكتالوج</string>
     <string name="st_android_confirm_update">سيطلب منك Android تأكيد التحديث. يبقى سجلك وعناوينك المحفوظة وتنزيلاتك.</string>
-    <string name="st_allow_install_note">اسمح لـOpenStream بتثبيت التحديثات أولًا، ثم عد وانقر تثبيت.</string>
+    <string name="st_allow_install_note">اسمح لـBragaFlix بتثبيت التحديثات أولًا، ثم عد وانقر تثبيت.</string>
     <string name="st_storage_help">التخزين والمساعدة</string>
     <string name="st_on_device">على هذا الجهاز</string>
     <string name="st_crash_include">يتضمن %1$d تقرير عطل</string>
     <string name="st_repo_data_note">المستودعات تقدم بيانات لا أكواد</string>
-    <string name="st_repo_data_body">تختار الإضافة فقط محللًا موجودًا داخل OpenStream وتضبطه، فلا يمكن لقائمة خارجية تشغيل أكوادها على جهازك.</string>
+    <string name="st_repo_data_body">تختار الإضافة فقط محللًا موجودًا داخل BragaFlix وتضبطه، فلا يمكن لقائمة خارجية تشغيل أكوادها على جهازك.</string>
     <string name="st_source_install_note">ثبّت إضافة مصدر واحدة على الأقل وإلا لن يكون لدى التشغيل ما يحلّله.</string>
     <string name="st_extensions_data_only">الإضافات بيانات فقط: تضبط المحللات المرفقة مع التطبيق ولا يمكنها تشغيل أكواد.</string>
-    <string name="st_race_note">يقارن OpenStream كل المصادر المفعّلة عند الضغط على تشغيل ويحتفظ بأسرع نتيجة.</string>
+    <string name="st_race_note">يقارن BragaFlix كل المصادر المفعّلة عند الضغط على تشغيل ويحتفظ بأسرع نتيجة.</string>
     <string name="st_add_repo_hint">أضف مستودعًا أو إضافة Stremio</string>
     <string name="st_add_repository">إضافة مستودع</string>
     <string name="st_repo_placeholder">الصق رابط index.json، أو manifest.json لإضافة Stremio (تعمل روابط stremio:// أيضًا)</string>
@@ -520,8 +520,8 @@
     <string name="pf_keep_one">احتفظ بملف واحد على الأقل</string>
     <string name="pf_this_history">سجل هذا الملف ومواصلة المشاهدة ومواضع الاستئناف</string>
     <string name="pf_clear_profile_history">يمسح هذا سجل المشاهدة ونقاط الاستئناف، بما فيها مواصلة المشاهدة.</string>
-    <string name="pf_welcome">مرحبًا بك في OpenStream</string>
-    <string name="pf_thanks">شكرًا لتجربة OpenStream.</string>
+    <string name="pf_welcome">مرحبًا بك في BragaFlix</string>
+    <string name="pf_thanks">شكرًا لتجربة BragaFlix.</string>
     <string name="pf_needs_playback">ليس كل شيء يعمل بعد</string>
 
     <!-- Lists / saved -->
@@ -573,11 +573,11 @@
     <string name="up_attention">يتطلب الانتباه</string>
     <string name="up_source_code">الكود المصدري</string>
     <string name="up_website">الموقع</string>
-    <string name="up_version_format">OpenStream %1$s</string>
+    <string name="up_version_format">BragaFlix %1$s</string>
 
     <!-- Welcome -->
-    <string name="we_title">مرحبًا بك في OpenStream</string>
-    <string name="we_body">يقارن OpenStream كل المصادر المفعّلة عند الضغط على تشغيل ويحتفظ بأسرع نتيجة.</string>
+    <string name="we_title">مرحبًا بك في BragaFlix</string>
+    <string name="we_body">يقارن BragaFlix كل المصادر المفعّلة عند الضغط على تشغيل ويحتفظ بأسرع نتيجة.</string>
     <string name="we_offline_note">نزّل الحلقات من صفحة أي عرض وشاهدها دون اتصال.</string>
 
     <!-- Person -->
@@ -602,7 +602,7 @@
     <string name="er_vidking_integrity">فشل التحقق من سلامة حمولة Vidking</string>
     <string name="er_vidking_empty">أعاد Vidking حمولة فارغة</string>
     <string name="er_subsource_no_token">لم يعطِ SubSource رمز تنزيل</string>
-    <string name="er_tmdb_links">يفتح OpenStream روابط أفلام TMDB والتلفاز</string>
+    <string name="er_tmdb_links">يفتح BragaFlix روابط أفلام TMDB والتلفاز</string>
     <string name="er_offline_short">أنت غير متصل</string>
     <string name="er_download_started">جارٍ التنزيل. تجده في التنزيلات.</string>
     <string name="er_downloading_update">جارٍ تنزيل التحديث</string>
@@ -750,7 +750,7 @@
     <string name="dl_progress_full">%1$d%% · %2$s من %3$s</string>
     <string name="dl_progress_short">%1$d%% · %2$s</string>
     <string name="dl_saved_suffix">%1$s · يُحفظ مع كل تنزيل</string>
-    <string name="up_latest_version">OpenStream %1$s هو أحدث إصدار.</string>
+    <string name="up_latest_version">BragaFlix %1$s هو أحدث إصدار.</string>
     <string name="up_released_on">أُصدر في %1$s</string>
     <string name="up_whats_in">الجديد في %1$s</string>
     <string name="up_starting_download">جارٍ بدء التنزيل…</string>
@@ -781,7 +781,7 @@
     <string name="st_group_pip">صورة داخل صورة</string>
     <string name="st_pip_footer">يبقى التشغيل/الإيقاف المؤقت في المنتصف دائمًا. يعرض Android ثلاثة أزرار على الأكثر.</string>
     <string name="st_crash_include_other">يتضمن %1$d تقارير عطل</string>
-    <string name="up_version_build">OpenStream %1$s (%2$d)</string>
+    <string name="up_version_build">BragaFlix %1$s (%2$d)</string>
     <string name="cd_rated_format">بتقييم %1$s من 10</string>
 
     <!-- Round 3: delegate-reported leftovers -->
@@ -803,7 +803,6 @@
     <string name="play_episode">تشغيل الحلقة %1$s</string>
     <string name="coming_date">قادم %1$s</string>
     <string name="coming_soon">قريبًا</string>
-    <string name="play_on_youtube">تشغيل %1$s على YouTube</string>
     <string name="info_released">تاريخ الإصدار</string>
     <string name="info_network">الشبكة</string>
     <string name="info_studios">الاستوديوهات</string>
@@ -911,7 +910,7 @@
     <string name="dl_save_to_storage_failed">تعذّر الحفظ في وحدة التخزين</string>
     <string name="local_import_files">استيراد فيديوهات</string>
     <string name="local_no_files_title">لا توجد فيديوهات محلية</string>
-    <string name="local_no_files_body">استورد ملفات فيديو من جهازك لمشاهدتها في OpenStream</string>
+    <string name="local_no_files_body">استورد ملفات فيديو من جهازك لمشاهدتها في BragaFlix</string>
     <string name="local_file">فيديو محلي</string>
     <string name="local_delete_confirm_title">إزالة الفيديو المحلي؟</string>
     <string name="local_delete_confirm_body">سيُزال من هذه القائمة فقط. يبقى الملف على جهازك.</string>
@@ -927,7 +926,7 @@
     <string name="dl_save_in_progress">يتم حفظه في التنزيلات بالفعل</string>
     <string name="dl_storage_permission_needed">اسمح بالوصول إلى وحدة التخزين لحفظ الفيديوهات في مجلد التنزيلات</string>
     <string name="dl_save_unsupported">لا يمكن حفظ هذا التنزيل كملف فيديو واحد</string>
-    <string name="dl_save_protected">هذا البث محمي، لذا لا يعمل إلا داخل OpenStream</string>
+    <string name="dl_save_protected">هذا البث محمي، لذا لا يعمل إلا داخل BragaFlix</string>
     <plurals name="local_import_success">
         <item quantity="zero">تم استيراد %1$d فيديو</item>
         <item quantity="one">تم استيراد فيديو واحد</item>

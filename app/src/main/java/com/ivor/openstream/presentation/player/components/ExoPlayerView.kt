@@ -1,180 +1,178 @@
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
 package com.ivor.openstream.presentation.player.components
 
 import android.app.Activity
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.activity.compose.BackHandler
-import androidx.compose.runtime.withFrameNanos
-import androidx.compose.animation.core.animateDpAsState
-import com.ivor.openstream.presentation.player.session.SleepTimer
-import com.ivor.openstream.domain.model.SkipSegment
-import com.ivor.openstream.data.remote.model.EpisodeDto
-import com.ivor.openstream.domain.model.WatchProgress
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import android.provider.Settings
 import android.util.Log
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.FrameLayout
-import com.ivor.openstream.data.remote.model.SubtitleDto
-import com.ivor.openstream.data.repository.OpenSubtitlesRepository
-import com.ivor.openstream.data.settings.CaptionStyleSettings
-import com.ivor.openstream.presentation.player.ServersState
+import androidx.activity.compose.BackHandler
 import androidx.annotation.OptIn
 import androidx.annotation.StringRes
-import com.ivor.openstream.R
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.PaddingValues
-import com.ivor.openstream.data.settings.CaptionPlacement
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.LoadingIndicator
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.draw.clip
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.material3.LocalContentColor
-import com.ivor.openstream.presentation.components.ExpressiveMotion
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalViewConfiguration
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
-import androidx.media3.common.C
-import androidx.media3.common.MediaItem
-import androidx.media3.common.MediaMetadata
-import androidx.media3.common.PlaybackException
-import androidx.media3.common.Player
-import androidx.media3.common.TrackSelectionOverride
-import androidx.media3.common.Tracks
-import androidx.media3.common.VideoSize
-import androidx.media3.common.text.CueGroup
-import androidx.media3.common.util.UnstableApi
-import androidx.media3.datasource.DefaultHttpDataSource
-import androidx.media3.datasource.DefaultDataSource
-import androidx.media3.datasource.cache.Cache
-import androidx.media3.datasource.cache.CacheDataSource
-import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
-import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.TextButton
+import androidx.compose.material.icons.filled.NetworkCheck
+import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.zIndex
-import androidx.compose.foundation.focusable
-import io.github.ivorisnoob.smoothmotion.media3.SmoothMotion
-import io.github.ivorisnoob.smoothmotion.ui.bindSmoothMotion
-import io.github.ivorisnoob.smoothmotion.ui.unbindSmoothMotion
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.media3.common.C
+import androidx.media3.common.Format
+import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.common.TrackGroup
+import androidx.media3.common.TrackSelectionOverride
+import androidx.media3.common.Tracks
+import androidx.media3.common.VideoSize
+import androidx.media3.common.text.CueGroup
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.ui.AspectRatioFrameLayout
+import androidx.media3.ui.PlayerView
+import com.ivor.openstream.R
+import com.ivor.openstream.data.remote.model.EpisodeDto
+import com.ivor.openstream.data.remote.model.SubtitleDto
+import com.ivor.openstream.data.repository.OpenSubtitlesRepository
+import com.ivor.openstream.data.repository.SubSourceRepository
+import com.ivor.openstream.data.settings.CaptionPlacement
+import com.ivor.openstream.data.settings.CaptionStyleSettings
 import com.ivor.openstream.data.settings.VideoGestureCustomization
 import com.ivor.openstream.data.settings.VideoShaderCustomization
+import com.ivor.openstream.data.subtitles.SavedSubtitleRepository
+import com.ivor.openstream.data.subtitles.SubtitleCue
+import com.ivor.openstream.data.subtitles.isSubtitleAd
+import com.ivor.openstream.data.subtitles.parseSubtitles
+import com.ivor.openstream.domain.model.SkipSegment
+import com.ivor.openstream.domain.model.WatchProgress
+import com.ivor.openstream.domain.model.forDuration
+import com.ivor.openstream.presentation.components.ExpressiveMotion
+import com.ivor.openstream.presentation.player.ServersState
+import com.ivor.openstream.presentation.player.session.SleepTimer
+import com.ivor.openstream.presentation.player.session.StreamConnection
 import com.ivor.openstream.ui.theme.ExpressiveShapes
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.withContext
+import io.github.ivorisnoob.smoothmotion.media3.SmoothMotion
+import com.ivor.openstream.presentation.player.session.LocalVideoFlight
+import com.ivor.openstream.presentation.player.session.leftBehind
+import io.github.ivorisnoob.smoothmotion.ui.bindSmoothMotion
+import io.github.ivorisnoob.smoothmotion.ui.unbindSmoothMotion
 import java.net.URL
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.roundToInt
-import androidx.media3.ui.AspectRatioFrameLayout
-import androidx.media3.ui.PlayerView
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.produceState
-import androidx.compose.runtime.rememberCoroutineScope
-import com.ivor.openstream.data.streaming.BROWSER_USER_AGENT
-import com.ivor.openstream.domain.model.forDuration
-import com.ivor.openstream.data.subtitles.SavedSubtitleRepository
-import com.ivor.openstream.data.subtitles.SubtitleCue
-import com.ivor.openstream.data.repository.SubSourceRepository
-import com.ivor.openstream.data.subtitles.isSubtitleAd
-import com.ivor.openstream.data.subtitles.parseSubtitles
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 @OptIn(UnstableApi::class)
 @kotlin.OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -216,6 +214,11 @@ fun ExoPlayerView(
     onCaptionSettingsChange: (CaptionStyleSettings) -> Unit = {},
     onPlaybackError: (PlaybackException?) -> Unit = {},
     onPlaybackReady: () -> Unit = {},
+    /** Whether the stream lost its connection, and whether the phone has one at all. */
+    connection: StreamConnection = StreamConnection.FINE,
+    /** Quality of a lighter source to offer on a slow connection; null when there is none. */
+    lighterSourceQuality: String? = null,
+    onUseLighterSource: () -> Unit = {},
     isRotationLocked: Boolean = false,
     onRotationLockToggle: () -> Unit = {},
     sleepTimer: SleepTimer? = null,
@@ -295,7 +298,7 @@ val appLanguageTag = remember(context) {
 LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
     val cascade = buildList {
         preferredAudioLanguage?.let { add(it) }
-        addAll(preferredLanguageCascade(context))
+        addAll(com.ivor.openstream.data.settings.AppLocale.preferredCascade(context))
     }.distinctBy { it.lowercase() }
 
     exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters
@@ -317,6 +320,11 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
     // Bumped by every remote key press on the TV chrome, to restart its hide countdown.
     var controlsInteraction by remember { mutableIntStateOf(0) }
     var showSettingsDialog by remember { mutableStateOf(false) }
+    var showEpisodeStrip by remember { mutableStateOf(false) }
+    // Either one takes over the screen, so the video under it stops listening for gestures.
+    val panelOpen = showSettingsDialog || showEpisodeStrip
+    // The strip belongs to fullscreen; left open behind a small player it would keep gestures off.
+    LaunchedEffect(isFullscreen) { if (!isFullscreen) showEpisodeStrip = false }
     var settingsInitialPage by remember { mutableStateOf(PlayerSettingsPage.MAIN) }
 
     // Settings State
@@ -327,6 +335,8 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
     var subtitleOptions by remember { mutableStateOf<List<SubtitleOption>>(emptyList()) }
     var audioOptions by remember { mutableStateOf<List<AudioOption>>(emptyList()) }
     var selectedSubtitle by remember { mutableStateOf<SubtitleOption?>(null) }
+    // "What did they say?" while it runs; clearing it early leaves its captions on.
+    var captionReplay by remember { mutableStateOf<CaptionReplay?>(null) }
 
     // Subtitle rendering state -- rendered in Compose, not PlayerView
     var currentSubtitleText by remember { mutableStateOf("") }
@@ -342,6 +352,8 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
     var seekFeedbackDirection by remember { mutableIntStateOf(0) }
     var seekFeedbackSequence by remember { mutableIntStateOf(0) }
     var seekStackSeconds by remember { mutableIntStateOf(0) }
+    // Where the finger was for the last skip; null when a button or key did it.
+    var seekTouch by remember { mutableStateOf<Offset?>(null) }
     var videoScale by rememberSaveable { mutableStateOf(VideoScale.FIT) }
     var isLocked by remember { mutableStateOf(false) }
     var showUnlockButton by remember { mutableStateOf(false) }
@@ -356,15 +368,35 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
     var chromeInteraction by remember { mutableStateOf(false) }
     var touchHeaderHeight by remember { mutableStateOf(0.dp) }
     var touchFooterHeight by remember { mutableStateOf(0.dp) }
-    val showLoading by produceState(false, isBuffering) {
+    val loadingForAWhile by produceState(false, isBuffering) {
         value = false
         if (isBuffering) {
             delay(300)
             value = true
         }
     }
+    // Between attempts to reconnect the player is stopped, which is still loading to the viewer.
+    val showLoading = loadingForAWhile || connection == StreamConnection.RECONNECTING
+
+    // A stream that loads and loads without failing: offer something lighter, and leave the offer
+    // up a little after playback resumes, since the next stall is probably close.
+    var offerLighter by remember(videoUrl) { mutableStateOf(false) }
+    val stalled = isBuffering && connection == StreamConnection.FINE
+    LaunchedEffect(videoUrl, stalled, selectedQuality) {
+        if (stalled) {
+            delay(SLOW_CONNECTION_MS)
+            if (exoPlayer.playWhenReady) offerLighter = true
+        } else if (offerLighter) {
+            delay(LIGHTER_OFFER_LINGER_MS)
+            offerLighter = false
+        }
+    }
+    val lighterQuality = remember(qualityOptions, selectedQuality, activeVideoHeight) {
+        lighterQuality(qualityOptions, selectedQuality, activeVideoHeight)
+    }
     val gestureScope = rememberCoroutineScope()
     val swipeReturn = remember { Animatable(0f) }
+    val flight = LocalVideoFlight.current
     var returningSwipe by remember { mutableStateOf(false) }
     var returnJob by remember { mutableStateOf<Job?>(null) }
 
@@ -709,6 +741,7 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
         // The shape is this video's business too, and nothing has said what it is yet.
         videoAspect = null
         subtitleChoiceMade = false
+        captionReplay = null
         selectedSubtitle = null
         manualCues = emptyList()
         currentSubtitleText = ""
@@ -809,7 +842,8 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
                                 format.label?.takeIf { languageName != null && it != languageName },
                                 channels
                             ).joinToString(" · ").ifEmpty { null },
-                            isSelected = group.isTrackSelected(trackIndex)
+                            isSelected = group.isTrackSelected(trackIndex),
+                            formatKey = audioFormatKey(format)
                         )
                     }
                 }
@@ -882,46 +916,54 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
             selectedQuality = qualityOptions.firstOrNull()
         }
 
-        // Auto-seleção de legenda: respeita escolha salva; senão segue a cascata
-        // (idioma do device -> pt-BR -> pt -> en). Extracted é o último recurso.
-        if (selectedSubtitle == null && preferredSubtitleLanguage == null) {
-            val cascade = preferredLanguageCascade(context)
-            // Primeiro: procura na cascata entre as legendas disponíveis (internas ou com URL)
+        // Auto-seleção de legenda do BragaFlix: respeita escolha salva; senão segue a
+        // cascata (idioma do app/dispositivo -> pt-BR -> pt -> en). Extracted é o
+        // último recurso. Mantém as proteções do OpenStream 3.0: não mexe em escolha
+        // do usuário, replay de legenda ou preferência salva, e só aplica se mudar.
+        if (!subtitleChoiceMade && captionReplay == null && preferredSubtitleLanguage == null && tracks.groups.isNotEmpty()) {
+            val cascade = com.ivor.openstream.data.settings.AppLocale.preferredCascade(context)
             val chosen = cascade.firstNotNullOfOrNull { lang ->
                 subtitles
                     .filter { it.language != null && sameLanguage(it.language, lang) }
                     // Prefere trilha interna (não baixa, fica em sincronia)
                     .minByOrNull { if (it.trackIndex != -1) 0 else 1 }
             }
-
-            // Fallback: legenda "English (Extracted)" se nada na cascata existir
-            val fallback = subtitles.find { it.label == "English (Extracted)" }
-
-            val pick = chosen ?: fallback
+            val extracted = subtitles.find { it.trackIndex != -1 && it.label == "English (Extracted)" }
+            val pick = chosen ?: extracted
+            val current = exoPlayer.trackSelectionParameters
 
             if (pick != null) {
                 Log.i("PlayerSubtitles", "Auto-selecting subtitle: ${pick.label} (lang=${pick.language})")
+                val wanted = current.buildUpon()
+                    // Sideloaded (trackIndex == -1): desliga trilhas internas para não misturar
+                    .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, pick.trackIndex == -1)
+                    .clearOverridesOfType(C.TRACK_TYPE_TEXT)
+                    .apply {
+                        if (pick.trackIndex != -1) {
+                            addOverride(
+                                TrackSelectionOverride(
+                                    tracks.groups[pick.groupIndex].mediaTrackGroup,
+                                    listOf(pick.trackIndex)
+                                )
+                            )
+                        }
+                    }
+                    .build()
+                // A change comes back here through onTracksChanged with the new selection.
+                if (wanted != current) exoPlayer.trackSelectionParameters = wanted
                 selectedSubtitle = pick
-
-                if (pick.trackIndex != -1) {
-                    val override = TrackSelectionOverride(
-                        tracks.groups[pick.groupIndex].mediaTrackGroup,
-                        listOf(pick.trackIndex)
-                    )
-                    exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters
-                        .buildUpon()
-                        .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
-                        .clearOverridesOfType(C.TRACK_TYPE_TEXT)
-                        .addOverride(override)
-                        .build()
-                } else {
-                    // Sideloaded: desliga trilhas internas para não misturar
-                    exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters
-                        .buildUpon()
-                        .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
-                        .clearOverridesOfType(C.TRACK_TYPE_TEXT)
-                        .build()
+            } else {
+                // Nothing to pick: the audio decides. English audio needs no captions.
+                val hide = sameLanguage(audios.firstOrNull { it.isSelected }?.language, "en")
+                val wanted = current.buildUpon()
+                    .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, hide)
+                    .clearOverridesOfType(C.TRACK_TYPE_TEXT)
+                    .build()
+                if (wanted != current) exoPlayer.trackSelectionParameters = wanted
+                selectedSubtitle = if (hide) null else subtitles.firstOrNull {
+                    it.trackIndex != -1 && tracks.groups[it.groupIndex].isTrackSelected(it.trackIndex)
                 }
+                if (hide) currentSubtitleText = ""
             }
         }
     }
@@ -962,6 +1004,48 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
         }
     }
 
+    /** The last few seconds again, with captions until the video is back at this moment. */
+    fun replayWithCaptions(option: SubtitleOption) {
+        val now = exoPlayer.currentPosition
+        val running = captionReplay
+        haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+        // Asked again while it runs, it goes further back and still ends where it was first asked.
+        captionReplay = running ?: CaptionReplay(option, now + CaptionReplay.TAIL_MS)
+        if (running == null) applySubtitle(option)
+        val from = (now - CaptionReplay.BACK_MS).coerceAtLeast(0L)
+        exoPlayer.seekTo(from)
+        currentTime = from
+        exoPlayer.play()
+        areControlsVisible = false
+    }
+
+    /** Ends the replay and leaves its captions on. */
+    fun keepCaptions() {
+        captionReplay = null
+        subtitleChoiceMade = true
+        // The video may still be waiting for the file.
+        if (subtitleLoadingState == SubtitleLoadingState.LOADING) exoPlayer.play()
+    }
+
+    LaunchedEffect(captionReplay != null) {
+        val option = captionReplay?.option ?: return@LaunchedEffect
+        if (option.trackIndex == -1) {
+            // The file has to arrive first, or the words would be over before their captions.
+            exoPlayer.pause()
+            withTimeoutOrNull(CaptionReplay.WAIT_MS) {
+                snapshotFlow { subtitleLoadingState }.first { it == SubtitleLoadingState.SUCCESS || it == SubtitleLoadingState.ERROR }
+            }
+            exoPlayer.play()
+        }
+        while (true) {
+            val running = captionReplay ?: return@LaunchedEffect
+            if (running.isOver(exoPlayer.currentPosition)) break
+            delay(200)
+        }
+        captionReplay = null
+        applySubtitle(null)
+    }
+
     // Sideloaded files can arrive after the tracks were read; list them as soon as they do.
     LaunchedEffect(remoteSubtitles) { parseTracksFromPlayer(exoPlayer.currentTracks) }
 
@@ -980,6 +1064,8 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
             .minByOrNull { if (it.trackIndex != -1) 0 else 1 }
             ?: return@LaunchedEffect
         subtitleChoiceMade = true
+        // The remembered language turned up during a replay: it stays.
+        captionReplay = null
         applySubtitle(match)
     }
 
@@ -1261,7 +1347,7 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
     val offerManualSkip = skipSegments.isEmpty() && !manualSkipUsed && areControlsVisible &&
         totalTime > MANUAL_SKIP_MS * 4 && currentTime in 5_000L..MANUAL_SKIP_WINDOW_MS
     val skipVisible = showSkipButton && (activeSegment != null || offerManualSkip) && !isLocked &&
-        !isInPictureInPicture && !showSettingsDialog && !upNextVisible
+        !isInPictureInPicture && !panelOpen && !upNextVisible
     val skipFocusRequester = remember { FocusRequester() }
     var skipFocused by remember { mutableStateOf(false) }
     // Controls showing on a TV hands the focus to the control bar so D-pad navigates it. Hidden
@@ -1301,8 +1387,8 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
                 surfaceHeight = it.height
             }
             .then(dpadModifier)
-            .pointerInput(exoPlayer, showSettingsDialog) {
-                if (showSettingsDialog) return@pointerInput
+            .pointerInput(exoPlayer, panelOpen) {
+                if (panelOpen) return@pointerInput
                 detectTapGestures(
                     onPress = {
                         tryAwaitRelease()
@@ -1320,7 +1406,10 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
                         when {
                             isLocked -> revealUnlockButton()
                             // With controls hidden, a tap on the same side while seek feedback shows keeps seeking.
-                            !areControlsVisible && direction != 0 && seekFeedbackDirection == direction -> seekStep(direction)
+                            !areControlsVisible && direction != 0 && seekFeedbackDirection == direction -> {
+                                seekTouch = offset
+                                seekStep(direction)
+                            }
                             else -> areControlsVisible = !areControlsVisible
                         }
                     },
@@ -1333,7 +1422,10 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
                                 if (exoPlayer.isPlaying) exoPlayer.pause() else exoPlayer.play()
                                 playPauseFeedback++
                             }
-                            else -> seekStep(direction)
+                            else -> {
+                                seekTouch = offset
+                                seekStep(direction)
+                            }
                         }
                     },
                     onLongPress = {
@@ -1347,8 +1439,8 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
                     }
                 )
             }
-            .pointerInput(exoPlayer, showSettingsDialog) {
-                if (showSettingsDialog) return@pointerInput
+            .pointerInput(exoPlayer, panelOpen) {
+                if (panelOpen) return@pointerInput
                 // Claimed only once the swipe is clearly vertical; see detectAxisDragGestures.
                 detectAxisDragGestures(
                     axis = DragAxis.VERTICAL,
@@ -1391,8 +1483,7 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
                                 !latestIsFullscreen && verticalTravel > threshold -> latestMinimize()
                                 latestIsFullscreen && verticalTravel > threshold -> latestFullscreenToggle()
                                 latestIsFullscreen && verticalTravel < -threshold && hasEpisodes -> {
-                                    settingsInitialPage = PlayerSettingsPage.EPISODES
-                                    showSettingsDialog = true
+                                    showEpisodeStrip = true
                                     areControlsVisible = false
                                 }
                             }
@@ -1438,8 +1529,8 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
                     }
                 )
             }
-            .pointerInput(exoPlayer, showSettingsDialog) {
-                if (showSettingsDialog) return@pointerInput
+            .pointerInput(exoPlayer, panelOpen) {
+                if (panelOpen) return@pointerInput
                 detectAxisDragGestures(
                     axis = DragAxis.HORIZONTAL,
                     onDragStart = {
@@ -1529,8 +1620,8 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
             }
             // Declared last so it sees events first: once a second finger lands it consumes the
             // gesture, which cancels the tap and brightness/volume detectors above.
-            .pointerInput(exoPlayer, showSettingsDialog) {
-                if (showSettingsDialog) return@pointerInput
+            .pointerInput(exoPlayer, panelOpen) {
+                if (panelOpen) return@pointerInput
                 awaitEachGesture {
                     awaitFirstDown(requireUnconsumed = false)
                     if (isLocked || dpadControls) return@awaitEachGesture
@@ -1589,6 +1680,9 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
                         )
                         useController = false
                         subtitleView?.visibility = android.view.View.GONE
+                        flight?.pictureSize = {
+                            videoSurfaceView?.let { Size(it.width.toFloat(), it.height.toFloat()) }
+                        }
                     }
                 },
                 update = { view ->
@@ -1623,6 +1717,10 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
             )
         }
 
+        // Everything over the picture, in one box so that it can stay behind when the picture leaves.
+        Box(Modifier.fillMaxSize().leftBehind(flight)) {
+        val pageColors = MaterialTheme.colorScheme
+        VideoTheme(enabled = !dpadControls) {
         // Resumed position: an offer to skip it, gone as soon as it is taken or scrubbed past.
         AnimatedVisibility(
             visible = showResumeChip && !isLocked,
@@ -1636,7 +1734,14 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
             } else {
                 Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = 16.dp, bottom = if (isFullscreen) 96.dp else 72.dp)
+                    .padding(
+                        start = if (isFullscreen) 20.dp else 16.dp,
+                        bottom = when {
+                            areControlsVisible && touchFooterHeight > 0.dp -> touchFooterHeight + 8.dp
+                            isFullscreen -> 96.dp
+                            else -> 56.dp
+                        }
+                    )
             }
         ) {
             // One small pill: the whole thing is the button. The resumed time is in the spoken label
@@ -1675,11 +1780,15 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
             visible = showBrightnessOverlay,
             enter = fadeIn(),
             exit = fadeOut(),
-            modifier = Modifier.align(Alignment.CenterStart).padding(horizontal = 16.dp)
+            modifier = Modifier.align(Alignment.CenterStart).padding(horizontal = 32.dp)
         ) {
-            GestureIndicator(
-                icon = Icons.Default.BrightnessLow,
-                value = (brightness * 100).toInt(),
+            LevelBar(
+                icon = when {
+                    brightness < 0.34f -> Icons.Default.BrightnessLow
+                    brightness < 0.67f -> Icons.Default.BrightnessMedium
+                    else -> Icons.Default.BrightnessHigh
+                },
+                value = brightness,
                 label = stringResource(R.string.sheet_brightness)
             )
         }
@@ -1688,11 +1797,15 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
             visible = showVolumeOverlay,
             enter = fadeIn(),
             exit = fadeOut(),
-            modifier = Modifier.align(Alignment.CenterEnd).padding(horizontal = 16.dp)
+            modifier = Modifier.align(Alignment.CenterEnd).padding(horizontal = 32.dp)
         ) {
-            GestureIndicator(
-                icon = Icons.Default.VolumeUp,
-                value = (volume * 100).toInt(),
+            LevelBar(
+                icon = when {
+                    volume <= 0f -> Icons.Default.VolumeOff
+                    volume < 0.5f -> Icons.Default.VolumeDown
+                    else -> Icons.Default.VolumeUp
+                },
+                value = volume,
                 label = stringResource(R.string.sheet_volume)
             )
         }
@@ -1746,19 +1859,15 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
         if (displaySubtitleText.isNotEmpty()) {
             // The PiP window is only a couple hundred dp tall: full-size captions with the
             // controls' clearance would sit mid-frame, so hug the bottom edge and shrink them.
-            // Elsewhere the chosen raise is a share of the player's height, so the same setting
-            // lands in the same place inline, fullscreen and on a TV, whether or not the
-            // controls are showing.
+            // Elsewhere captions rest near their edge, moved by the chosen share of the player's
+            // height, and step aside for the controls while those are up. The TV keeps one spot,
+            // clear of its control bar.
             BoxWithConstraints(modifier = Modifier.matchParentSize()) {
                 val atTop = captionSettings.placement == CaptionPlacement.TOP
-                val captionGap = if (isInPictureInPicture) {
-                    4.dp
-                } else {
-                    captionEdgePadding(
-                        // The bottom default clears the seek bar; the top one the title bar.
-                        base = if (!dpadControls && (if (atTop) touchHeaderHeight else touchFooterHeight) > 0.dp) {
-                            (if (atTop) touchHeaderHeight else touchFooterHeight) + 4.dp
-                        } else if (atTop) {
+                val captionGap = when {
+                    isInPictureInPicture -> 4.dp
+                    dpadControls -> captionEdgePadding(
+                        base = if (atTop) {
                             if (isFullscreen) 56.dp else 16.dp
                         } else {
                             if (isFullscreen) 64.dp else 40.dp
@@ -1766,16 +1875,29 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
                         height = maxHeight,
                         offset = captionSettings.verticalOffset
                     )
+                    else -> {
+                        val resting = captionEdgePadding(
+                            base = maxHeight * CAPTION_REST_SHARE,
+                            height = maxHeight,
+                            offset = captionSettings.verticalOffset
+                        )
+                        if (areControlsVisible && !isLocked) {
+                            maxOf(resting, (if (atTop) touchHeaderHeight else touchFooterHeight) + 4.dp)
+                        } else {
+                            resting
+                        }
+                    }
                 }
+                val shownGap by animateDpAsState(
+                    targetValue = captionGap,
+                    animationSpec = if (reduceMotion || dpadControls) snap() else ExpressiveMotion.effectsSpec(),
+                    label = "Caption gap"
+                )
                 Box(
                     modifier = Modifier
                         .align(if (atTop) Alignment.TopCenter else Alignment.BottomCenter)
-                        .padding(
-                            top = if (atTop) captionGap else 0.dp,
-                            bottom = if (atTop) 0.dp else captionGap,
-                            start = if (isInPictureInPicture) 4.dp else 12.dp,
-                            end = if (isInPictureInPicture) 4.dp else 12.dp
-                        )
+                        .offset { IntOffset(0, if (atTop) shownGap.roundToPx() else -shownGap.roundToPx()) }
+                        .padding(horizontal = if (isInPictureInPicture) 4.dp else 12.dp)
                         .fillMaxWidth(),
                     contentAlignment = Alignment.Center
                 ) {
@@ -1794,6 +1916,12 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
                     )
                 }
             }
+        }
+
+        // Offered while captions are off and there are some for what is being said.
+        val replayOption = remember(subtitleOptions, audioOptions, selectedSubtitle, captionReplay, preferredSubtitleLanguage) {
+            captionReplay?.option ?: if (selectedSubtitle?.isDisabled == false) null
+            else captionForReplay(subtitleOptions, preferredSubtitleLanguage, audioOptions.firstOrNull { it.isSelected }?.language)
         }
 
         if (dpadControls) TvPlayerControls(
@@ -1858,6 +1986,7 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
             qualityLabel = qualityDisplayLabel(selectedQuality, activeVideoHeight),
             hasSubtitles = subtitleOptions.isNotEmpty(),
             subtitlesEnabled = selectedSubtitle?.isDisabled == false,
+            onReplayWithCaptions = replayOption?.let { option -> { replayWithCaptions(option) } },
             // Only while a look is on the picture, or taken off it by this toggle.
             onShaderLookToggle = if (videoShaders.isEffectActive) {
                 {
@@ -1869,6 +1998,8 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
             currentTime = currentTime,
             totalTime = totalTime,
             playbackSpeed = playbackSpeed,
+            bufferedFraction = bufferPercentage / 100f,
+            skipSegments = if (showSkipButton) fittingSegments else emptyList(),
             onChromeInteraction = { chromeInteraction = it },
             onHeaderHeight = { touchHeaderHeight = it },
             onFooterHeight = { touchFooterHeight = it },
@@ -1886,13 +2017,21 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
                 areControlsVisible = true
             },
             onForward = {
+                seekTouch = null
                 seekStep(1)
                 areControlsVisible = true
             },
             onRewind = {
+                seekTouch = null
                 seekStep(-1)
                 areControlsVisible = true
             },
+            onEpisodesClick = if (isFullscreen && episodes.size > 1) {
+                {
+                    showEpisodeStrip = true
+                    areControlsVisible = false
+                }
+            } else null,
             onNextClick = onNextClick,
             onSettingsClick = {
                 settingsInitialPage = PlayerSettingsPage.MAIN
@@ -1960,7 +2099,7 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
         )
 
         AnimatedVisibility(
-            visible = seekFeedbackDirection != 0,
+            visible = dpadControls && seekFeedbackDirection != 0,
             enter = scaleIn() + fadeIn(),
             exit = scaleOut() + fadeOut(),
             modifier = Modifier
@@ -1994,6 +2133,23 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
             }
         }
 
+        // The side stays put while the ripple fades out, after the direction has gone back to none.
+        var lastSkipForward by remember { mutableStateOf(true) }
+        LaunchedEffect(seekFeedbackDirection) { if (seekFeedbackDirection != 0) lastSkipForward = seekFeedbackDirection > 0 }
+        AnimatedVisibility(
+            visible = !dpadControls && seekFeedbackDirection != 0,
+            enter = fadeIn(),
+            exit = fadeOut(),
+            modifier = Modifier.matchParentSize()
+        ) {
+            SeekRipple(
+                forward = if (seekFeedbackDirection != 0) seekFeedbackDirection > 0 else lastSkipForward,
+                sequence = seekFeedbackSequence,
+                from = seekTouch,
+                seconds = seekStackSeconds
+            )
+        }
+
         AnimatedVisibility(
             visible = isSpeedBoosted,
             enter = fadeIn(),
@@ -2017,6 +2173,65 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
                     )
                 }
             }
+        }
+
+        AnimatedVisibility(
+            visible = captionReplay != null && !isLocked && !isInPictureInPicture && !isSpeedBoosted,
+            enter = fadeIn(),
+            exit = fadeOut(),
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .padding(top = if (areControlsVisible) touchHeaderHeight + 8.dp else 20.dp)
+        ) {
+            CaptionReplayPill(
+                state = subtitleLoadingState,
+                onKeep = {
+                    captionReplay?.option?.language?.let(onSubtitleLanguageChosen)
+                    keepCaptions()
+                }
+            )
+        }
+
+        val noteTop = if (areControlsVisible) touchHeaderHeight + 8.dp else 20.dp
+        AnimatedVisibility(
+            visible = connection == StreamConnection.OFFLINE && !isInPictureInPicture,
+            enter = fadeIn(),
+            exit = fadeOut(),
+            modifier = Modifier.align(Alignment.TopCenter).padding(horizontal = 16.dp).padding(top = noteTop)
+        ) {
+            PlayerNote(Icons.Default.WifiOff, stringResource(R.string.player_waiting_for_internet))
+        }
+
+        // Phones and tablets: the remote has the quality button one press away.
+        val lighterLabel = lighterQuality?.label ?: lighterSourceQuality
+        AnimatedVisibility(
+            visible = offerLighter && lighterLabel != null && connection == StreamConnection.FINE &&
+                !dpadControls && !isLocked && !isInPictureInPicture && captionReplay == null,
+            enter = fadeIn(),
+            exit = fadeOut(),
+            modifier = Modifier.align(Alignment.TopCenter).padding(horizontal = 16.dp).padding(top = noteTop)
+        ) {
+            PlayerNote(
+                icon = Icons.Default.NetworkCheck,
+                text = stringResource(R.string.player_slow_connection),
+                action = stringResource(R.string.player_switch_to_quality, lighterLabel.orEmpty()),
+                onAction = {
+                    offerLighter = false
+                    val lighter = lighterQuality
+                    if (lighter != null) {
+                        selectedQuality = lighter
+                        // A ceiling, not a fixed choice: the player may still go lower by itself.
+                        exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters
+                            .buildUpon()
+                            .clearOverridesOfType(C.TRACK_TYPE_VIDEO)
+                            .setMinVideoSize(0, 0)
+                            .setMaxVideoSize(lighter.width, lighter.height)
+                            .build()
+                    } else {
+                        onUseLighterSource()
+                    }
+                }
+            )
         }
 
         AnimatedVisibility(
@@ -2117,7 +2332,8 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
             ScrubPreview(
                 targetMs = scrubTargetMs,
                 deltaMs = scrubTargetMs - scrubStartMs,
-                durationMs = exoPlayer.duration.coerceAtLeast(0L)
+                durationMs = exoPlayer.duration.coerceAtLeast(0L),
+                large = isFullscreen
             )
         }
 
@@ -2170,11 +2386,12 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
             } else {
                 Button(
                     onClick = onSkip,
-                    shape = ExpressiveShapes.medium,
+                    shapes = ButtonDefaults.shapes(),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.primary,
                         contentColor = MaterialTheme.colorScheme.onPrimary
-                    )
+                    ),
+                    modifier = Modifier.heightIn(min = if (isFullscreen) 56.dp else 40.dp)
                 ) {
                     Icon(Icons.Default.SkipNext, contentDescription = null, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(6.dp))
@@ -2217,6 +2434,20 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
             }
         }
 
+        if (!dpadControls) EpisodeStrip(
+            visible = showEpisodeStrip && !isInPictureInPicture,
+            episodes = episodes,
+            currentEpisode = currentEpisodeNumber,
+            progress = episodeProgress,
+            onSelect = { picked ->
+                showEpisodeStrip = false
+                onEpisodeSelected(picked)
+            },
+            onDismiss = { showEpisodeStrip = false }
+        )
+
+        // In the page the settings are a sheet of the page, not something over the video.
+        MaterialTheme(colorScheme = if (isFullscreen) MaterialTheme.colorScheme else pageColors) {
         PlayerSettingsHost(
             visible = showSettingsDialog,
             isFullscreen = isFullscreen,
@@ -2249,7 +2480,8 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
                 volumeBoostPercent = volumeBoostPercent,
                 videoShaders = videoShaders,
                 zoomToFill = zoomToFill,
-                zoomToFillAvailable = canZoomToFill()
+                zoomToFillAvailable = canZoomToFill(),
+                artwork = artworkUri
             ),
             actions = PlayerSettingsActions(
                 sources = sourceActions,
@@ -2280,6 +2512,8 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
                 )
                 },
                 onSubtitleSelected = { option ->
+                    // A choice made during a replay outlasts it.
+                    if (captionReplay != null) keepCaptions()
                     subtitleChoiceMade = true
                     applySubtitle(option)
                     // Remembered for the next title: its language, or that subtitles are off.
@@ -2297,15 +2531,14 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
                 onVideoShadersChange = onVideoShadersChange,
                 onZoomToFillChange = { zoomToFill = it },
                 onAudioSelected = { option ->
-                    val tracks = exoPlayer.currentTracks
-                    if (option.groupIndex < tracks.groups.size) {
+                    findAudioTrack(exoPlayer.currentTracks, option)?.let { (trackGroup, trackIndex) ->
                         exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters
                             .buildUpon()
                             .setPreferredAudioLanguage(option.language)
                             .setOverrideForType(
                                 TrackSelectionOverride(
-                                    tracks.groups[option.groupIndex].mediaTrackGroup,
-                                    listOf(option.trackIndex)
+                                    trackGroup,
+                                    listOf(trackIndex)
                                 )
                             )
                             .build()
@@ -2314,51 +2547,8 @@ LaunchedEffect(preferredAudioLanguage, appLanguageTag) {
                 }
             )
         )
-    }
-}
-
-@Composable
-private fun GestureIndicator(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    value: Int,
-    label: String
-) {
-    Surface(
-        color = Color.Black.copy(alpha = 0.5f),
-        shape = ExpressiveShapes.extraLarge,
-        modifier = Modifier
-            .size(width = 96.dp, height = 112.dp)
-    ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-            modifier = Modifier.fillMaxSize()
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = Color.White,
-                modifier = Modifier.size(24.dp)
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = "$value%",
-                style = MaterialTheme.typography.titleLarge,
-                color = Color.White,
-                fontWeight = FontWeight.Bold
-            )
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelMedium,
-                color = Color.White.copy(alpha = 0.85f)
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            androidx.compose.material3.LinearProgressIndicator(
-                progress = { value / 100f },
-                modifier = Modifier.size(width = 56.dp, height = 4.dp),
-                color = Color.White,
-                trackColor = Color.White.copy(alpha = 0.25f)
-            )
+        }
+        }
         }
     }
 }
@@ -2383,6 +2573,9 @@ private const val SCREEN_LOCK_PILL_MS = 2_000L
 private const val UNLOCK_BUTTON_VISIBLE_MS = 2_500L
 /** How long the resumed-from chip stays up before it takes itself away. */
 private const val RESUME_CHIP_VISIBLE_MS = 5_000L
+/** Loading for this long without an error counts as a connection that can't keep up. */
+private const val SLOW_CONNECTION_MS = 10_000L
+private const val LIGHTER_OFFER_LINGER_MS = 6_000L
 
 /**
  * How much of the picture filling the screen may crop away before the fill is refused.
@@ -2585,23 +2778,24 @@ private fun FeedbackPill(shape: Shape, color: Color, content: @Composable () -> 
 }
 
 @Composable
-private fun ScrubPreview(targetMs: Long, deltaMs: Long, durationMs: Long) {
+private fun ScrubPreview(targetMs: Long, deltaMs: Long, durationMs: Long, large: Boolean) {
     FeedbackPill(shape = ExpressiveShapes.extraLarge, color = Color.Black.copy(alpha = 0.7f)) {
         Column(
             modifier = Modifier
                 .padding(horizontal = 24.dp, vertical = 16.dp)
-                .width(200.dp),
+                .width(if (large) 280.dp else 200.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                text = "${formatTime(targetMs)} / ${formatTime(durationMs)}",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
+                text = if (large) formatTime(targetMs) else "${formatTime(targetMs)} / ${formatTime(durationMs)}",
+                style = (if (large) MaterialTheme.typography.displayMedium else MaterialTheme.typography.titleLarge)
+                    .copy(fontFeatureSettings = "tnum"),
+                fontWeight = if (large) FontWeight.Black else FontWeight.Bold
             )
             Text(
-                text = (if (deltaMs < 0) "−" else "+") + formatTime(kotlin.math.abs(deltaMs)),
-                style = MaterialTheme.typography.labelLarge,
+                text = scrubDelta(deltaMs),
+                style = if (large) MaterialTheme.typography.titleMedium else MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary
             )
             if (durationMs > 0) {
@@ -2635,6 +2829,33 @@ private fun currentBrightness(activity: Activity?): Float {
     return (system / 255f).coerceIn(0f, 1f)
 }
 
+private fun audioFormatKey(format: Format): String = listOf(
+    format.id,
+    format.label,
+    format.language,
+    format.codecs,
+    format.channelCount.toString(),
+    format.sampleRate.toString(),
+    format.bitrate.toString()
+).joinToString("|")
+
+private fun findAudioTrack(tracks: Tracks, option: AudioOption): Pair<TrackGroup, Int>? {
+    val key = option.formatKey
+    if (key != null) {
+        for (group in tracks.groups) {
+            if (group.type != C.TRACK_TYPE_AUDIO) continue
+            for (trackIndex in 0 until group.length) {
+                if (audioFormatKey(group.getTrackFormat(trackIndex)) == key) {
+                    return group.mediaTrackGroup to trackIndex
+                }
+            }
+        }
+    }
+    val indexed = tracks.groups.getOrNull(option.groupIndex) ?: return null
+    if (indexed.type != C.TRACK_TYPE_AUDIO || option.trackIndex !in 0 until indexed.length) return null
+    return indexed.mediaTrackGroup to option.trackIndex
+}
+
 /** English name for a real ISO 639 code (`ja`, `jpn`, `pt-BR`), or null for junk and `und`. */
 private fun displayLanguageOrNull(code: String): String? {
     val normalized = code.trim().replace('_', '-')
@@ -2642,33 +2863,6 @@ private fun displayLanguageOrNull(code: String): String? {
     if (normalized.equals("und", ignoreCase = true)) return null
     val name = java.util.Locale.forLanguageTag(normalized).getDisplayLanguage(java.util.Locale.getDefault())
     return name.takeIf { it.isNotBlank() && !it.equals(normalized, ignoreCase = true) }
-}
-
-/**
- * Cascata de idiomas preferidos para áudio e legenda:
- * idioma do dispositivo primeiro, depois pt-BR, pt e en.
- * Deduplicada e normalizada para tags BCP-47.
- */
-private fun preferredLanguageCascade(context: android.content.Context): List<String> {
-    // 1) Idioma escolhido no app (Settings), se houver
-    val savedTag = runCatching {
-        com.ivor.openstream.data.settings.AppLocale.savedTag(context)
-    }.getOrNull()?.takeIf { it.isNotBlank() && !it.equals("und", ignoreCase = true) }
-
-    // 2) Idioma do sistema (Locale.getDefault() já reflete o wrap do AppLocale)
-    val locale = java.util.Locale.getDefault()
-    val deviceTag = locale.toLanguageTag()
-    val deviceLang = locale.language
-
-    val candidates = listOfNotNull(
-        savedTag,
-        deviceTag.takeIf { it.isNotBlank() && !it.equals("und", ignoreCase = true) },
-        deviceLang.takeIf { it.isNotBlank() && !it.equals("und", ignoreCase = true) },
-        "pt-BR", "pt", "en"
-    )
-    return candidates.map { it.trim().replace('_', '-') }
-        .filter { it.isNotEmpty() }
-        .distinctBy { it.lowercase() }
 }
 
 /** Files the player can't read itself (compressed, or behind a download token); loaded on demand. */

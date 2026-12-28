@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Brand / system -->
-    <string name="app_name">OpenStream</string>
+    <string name="app_name">BragaFlix</string>
     <string name="download_channel_name">다운로드</string>
 
     <!-- Bottom navigation / rail -->
@@ -422,8 +422,8 @@
     <string name="st_restored_counts">%1$s을(를) 복원했어요</string>
     <string name="st_restored_settings">설정이 복원됐어요. 라이브러리는 이미 최신 상태예요</string>
     <string name="st_could_not_restore">해당 파일을 복원하지 못했어요</string>
-    <string name="st_not_backup">OpenStream 백업 파일이 아니에요</string>
-    <string name="st_backup_newer">이 백업은 더 새 버전의 OpenStream에서 만든 파일이에요</string>
+    <string name="st_not_backup">BragaFlix 백업 파일이 아니에요</string>
+    <string name="st_backup_newer">이 백업은 더 새 버전의 BragaFlix에서 만든 파일이에요</string>
     <string name="st_merge_note">병합되며, 이 기기의 항목은 삭제되지 않아요</string>
     <string name="st_export_diag">진단 정보 내보내기</string>
     <string name="st_diag_hint">버그 신고용 기기 정보와 최근 로그</string>
@@ -443,15 +443,15 @@
     <string name="st_could_not_github">GitHub에 연결하지 못했어요. 연결을 확인하고 다시 시도하세요.</string>
     <string name="st_could_not_catalog">카탈로그에 연결하지 못했어요</string>
     <string name="st_android_confirm_update">업데이트 확인 요청이 표시돼요. 기록, 저장된 작품, 다운로드는 유지돼요.</string>
-    <string name="st_allow_install_note">먼저 OpenStream의 업데이트 설치를 허용한 뒤 돌아와 설치를 탭하세요.</string>
+    <string name="st_allow_install_note">먼저 BragaFlix의 업데이트 설치를 허용한 뒤 돌아와 설치를 탭하세요.</string>
     <string name="st_storage_help">저장 공간 및 도움말</string>
     <string name="st_on_device">이 기기에서</string>
     <string name="st_crash_include">충돌 보고서 %1$d개 포함</string>
     <string name="st_repo_data_note">리포지토리는 코드가 아닌 데이터를 제공해요</string>
-    <string name="st_repo_data_body">확장 프로그램은 OpenStream에 내장된 확인자를 선택·설정할 뿐이므로 타사 목록이 기기에서 코드를 실행할 수 없어요.</string>
+    <string name="st_repo_data_body">확장 프로그램은 BragaFlix에 내장된 확인자를 선택·설정할 뿐이므로 타사 목록이 기기에서 코드를 실행할 수 없어요.</string>
     <string name="st_source_install_note">소스 확장 프로그램을 하나 이상 설치하세요. 없으면 재생할 항목을 확인할 수 없어요.</string>
     <string name="st_extensions_data_only">확장 프로그램은 데이터일 뿐이에요. 앱에 내장된 확인자를 설정하며 코드를 실행할 수 없어요.</string>
-    <string name="st_race_note">OpenStream은 재생을 누르면 활성화된 모든 소스를 동시에 확인하고 가장 빠른 결과를 사용해요.</string>
+    <string name="st_race_note">BragaFlix은 재생을 누르면 활성화된 모든 소스를 동시에 확인하고 가장 빠른 결과를 사용해요.</string>
     <string name="st_add_repo_hint">리포지토리 또는 Stremio 애드온 추가</string>
     <string name="st_add_repository">리포지토리 추가</string>
     <string name="st_repo_placeholder">index.json 링크 또는 Stremio 애드온의 manifest.json을 붙여넣으세요(stremio:// 링크도 가능)</string>
@@ -520,8 +520,8 @@
     <string name="pf_keep_one">프로필을 하나 이상 유지하세요</string>
     <string name="pf_this_history">이 프로필의 기록, 이어서 보기, 이어보기 위치</string>
     <string name="pf_clear_profile_history">시청 기록과 이어보기 위치(이어서 보기 포함)가 지워져요.</string>
-    <string name="pf_welcome">OpenStream에 오신 것을 환영해요</string>
-    <string name="pf_thanks">OpenStream을 사용해 주셔서 감사해요.</string>
+    <string name="pf_welcome">BragaFlix에 오신 것을 환영해요</string>
+    <string name="pf_thanks">BragaFlix을 사용해 주셔서 감사해요.</string>
     <string name="pf_needs_playback">아직 모든 콘텐츠가 재생되지는 않아요</string>
 
     <!-- Lists / saved -->
@@ -573,11 +573,11 @@
     <string name="up_attention">확인 필요</string>
     <string name="up_source_code">소스 코드</string>
     <string name="up_website">웹사이트</string>
-    <string name="up_version_format">OpenStream %1$s</string>
+    <string name="up_version_format">BragaFlix %1$s</string>
 
     <!-- Welcome -->
-    <string name="we_title">OpenStream에 오신 것을 환영해요</string>
-    <string name="we_body">OpenStream은 재생을 누르면 활성화된 모든 소스를 동시에 확인하고 가장 빠른 결과를 사용해요.</string>
+    <string name="we_title">BragaFlix에 오신 것을 환영해요</string>
+    <string name="we_body">BragaFlix은 재생을 누르면 활성화된 모든 소스를 동시에 확인하고 가장 빠른 결과를 사용해요.</string>
     <string name="we_offline_note">작품 페이지에서 에피소드를 다운로드하여 오프라인으로 시청하세요.</string>
 
     <!-- Person -->
@@ -602,7 +602,7 @@
     <string name="er_vidking_integrity">Vidking 페이로드 무결성 검증에 실패했어요</string>
     <string name="er_vidking_empty">Vidking에서 빈 페이로드를 반환했어요</string>
     <string name="er_subsource_no_token">SubSource에서 다운로드 토큰을 받지 못했어요</string>
-    <string name="er_tmdb_links">OpenStream에서 TMDB 영화 및 TV 링크를 열어요</string>
+    <string name="er_tmdb_links">BragaFlix에서 TMDB 영화 및 TV 링크를 열어요</string>
     <string name="er_offline_short">오프라인 상태예요</string>
     <string name="er_download_started">다운로드 중이에요. 다운로드에서 확인하세요.</string>
     <string name="er_downloading_update">업데이트 다운로드 중</string>
@@ -750,7 +750,7 @@
     <string name="dl_progress_full">%1$d%% · %2$s/%3$s</string>
     <string name="dl_progress_short">%1$d%% · %2$s</string>
     <string name="dl_saved_suffix">%1$s · 모든 다운로드에 함께 저장</string>
-    <string name="up_latest_version">OpenStream %1$s이(가) 최신 버전이에요.</string>
+    <string name="up_latest_version">BragaFlix %1$s이(가) 최신 버전이에요.</string>
     <string name="up_released_on">출시일 %1$s</string>
     <string name="up_whats_in">%1$s의 새로운 소식</string>
     <string name="up_starting_download">다운로드 시작 중…</string>
@@ -781,7 +781,7 @@
     <string name="st_group_pip">PIP(화면 속 화면)</string>
     <string name="st_pip_footer">재생/일시 정지는 항상 가운데에 표시돼요. Android에서는 버튼이 최대 3개까지 표시돼요.</string>
     <string name="st_crash_include_other">충돌 보고서 %1$d개 포함</string>
-    <string name="up_version_build">OpenStream %1$s (%2$d)</string>
+    <string name="up_version_build">BragaFlix %1$s (%2$d)</string>
     <string name="cd_rated_format">10점 만점에 %1$s점</string>
 
     <!-- Round 3: delegate-reported leftovers -->
@@ -803,7 +803,6 @@
     <string name="play_episode">에피소드 %1$s 재생</string>
     <string name="coming_date">%1$s 공개 예정</string>
     <string name="coming_soon">곧 공개</string>
-    <string name="play_on_youtube">YouTube에서 %1$s 재생</string>
     <string name="info_released">공개일</string>
     <string name="info_network">방송사</string>
     <string name="info_studios">스튜디오</string>
@@ -911,7 +910,7 @@
     <string name="dl_save_to_storage_failed">저장소에 저장하지 못했어요</string>
     <string name="local_import_files">동영상 가져오기</string>
     <string name="local_no_files_title">로컬 동영상이 없어요</string>
-    <string name="local_no_files_body">기기의 동영상 파일을 가져와 OpenStream에서 보세요</string>
+    <string name="local_no_files_body">기기의 동영상 파일을 가져와 BragaFlix에서 보세요</string>
     <string name="local_file">로컬 동영상</string>
     <string name="local_delete_confirm_title">로컬 동영상을 삭제할까요?</string>
     <string name="local_delete_confirm_body">이 목록에서만 빠져요. 파일은 기기에 그대로 있어요.</string>
@@ -927,7 +926,7 @@
     <string name="dl_save_in_progress">이미 다운로드 폴더에 저장 중이에요</string>
     <string name="dl_storage_permission_needed">다운로드 폴더에 동영상을 저장하려면 저장소 접근을 허용해 주세요</string>
     <string name="dl_save_unsupported">이 다운로드는 하나의 동영상 파일로 저장할 수 없어요</string>
-    <string name="dl_save_protected">보호된 스트림이라 OpenStream 안에서만 재생할 수 있어요</string>
+    <string name="dl_save_protected">보호된 스트림이라 BragaFlix 안에서만 재생할 수 있어요</string>
     <plurals name="local_import_success">
         <item quantity="other">동영상 %1$d개를 가져왔어요</item>
     </plurals>
