@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">OpenStream</string>
+    <string name="app_name">BragaFlix</string>
     <string name="download_channel_name">Téléchargements</string>
     <string name="nav_home">Accueil</string>
     <string name="nav_search">Recherche</string>
@@ -401,8 +401,8 @@
     <string name="st_restored_counts">%1$s restaurés</string>
     <string name="st_restored_settings">Paramètres restaurés ; votre bibliothèque était déjà à jour</string>
     <string name="st_could_not_restore">Impossible de restaurer ce fichier</string>
-    <string name="st_not_backup">Ce n’est pas une sauvegarde OpenStream</string>
-    <string name="st_backup_newer">Cette sauvegarde vient d’une version plus récente d’OpenStream</string>
+    <string name="st_not_backup">Ce n’est pas une sauvegarde BragaFlix</string>
+    <string name="st_backup_newer">Cette sauvegarde vient d’une version plus récente d’BragaFlix</string>
     <string name="st_merge_note">Fusionne le contenu ; rien n’est supprimé sur cet appareil</string>
     <string name="st_export_diag">Exporter les diagnostics</string>
     <string name="st_diag_hint">Détails de l’appareil et journal récent, pour les rapports de bug</string>
@@ -422,15 +422,15 @@
     <string name="st_could_not_github">Impossible de joindre GitHub. Vérifiez votre connexion et réessayez.</string>
     <string name="st_could_not_catalog">Impossible de joindre le catalogue</string>
     <string name="st_android_confirm_update">Android vous demandera de confirmer la mise à jour. Votre historique, titres enregistrés et téléchargements sont conservés.</string>
-    <string name="st_allow_install_note">Autorisez d’abord OpenStream à installer les mises à jour, puis revenez et appuyez sur Installer.</string>
+    <string name="st_allow_install_note">Autorisez d’abord BragaFlix à installer les mises à jour, puis revenez et appuyez sur Installer.</string>
     <string name="st_storage_help">Stockage et aide</string>
     <string name="st_on_device">Sur cet appareil</string>
     <string name="st_crash_include">Comprend %1$d rapport de plantage</string>
     <string name="st_repo_data_note">Les dépôts fournissent des données, pas du code</string>
-    <string name="st_repo_data_body">Une extension choisit et configure uniquement un résolveur déjà inclus dans OpenStream : une liste tierce ne peut donc pas exécuter son propre code sur votre appareil.</string>
+    <string name="st_repo_data_body">Une extension choisit et configure uniquement un résolveur déjà inclus dans BragaFlix : une liste tierce ne peut donc pas exécuter son propre code sur votre appareil.</string>
     <string name="st_source_install_note">Installez au moins une extension source, sinon la lecture n’aura rien à résoudre.</string>
     <string name="st_extensions_data_only">Les extensions sont des données uniquement : elles configurent des résolveurs fournis avec l’app et ne peuvent pas exécuter de code.</string>
-    <string name="st_race_note">OpenStream interroge toutes les sources activées quand vous appuyez sur Lecture et garde le résultat le plus rapide.</string>
+    <string name="st_race_note">BragaFlix interroge toutes les sources activées quand vous appuyez sur Lecture et garde le résultat le plus rapide.</string>
     <string name="st_add_repo_hint">Ajouter un dépôt ou un module Stremio</string>
     <string name="st_add_repository">Ajouter un dépôt</string>
     <string name="st_repo_placeholder">Collez un lien vers un index.json, ou vers le manifest.json d’un module Stremio (les liens stremio:// fonctionnent aussi)</string>
@@ -497,8 +497,8 @@
     <string name="pf_keep_one">Gardez au moins un profil</string>
     <string name="pf_this_history">L’historique de ce profil, Continuer à regarder et les positions de reprise</string>
     <string name="pf_clear_profile_history">Cela efface son historique et ses points de reprise, dont Continuer à regarder.</string>
-    <string name="pf_welcome">Bienvenue sur OpenStream</string>
-    <string name="pf_thanks">Merci d’essayer OpenStream.</string>
+    <string name="pf_welcome">Bienvenue sur BragaFlix</string>
+    <string name="pf_thanks">Merci d’essayer BragaFlix.</string>
     <string name="pf_needs_playback">Tout ne fonctionne pas encore</string>
     <string name="li_your_lists">Vos listes</string>
     <string name="li_new_list">Nouvelle liste</string>
@@ -544,9 +544,9 @@
     <string name="up_attention">Action requise</string>
     <string name="up_source_code">Code source</string>
     <string name="up_website">Site web</string>
-    <string name="up_version_format">OpenStream %1$s</string>
-    <string name="we_title">Bienvenue sur OpenStream</string>
-    <string name="we_body">OpenStream interroge toutes les sources activées quand vous appuyez sur Lecture et garde le résultat le plus rapide.</string>
+    <string name="up_version_format">BragaFlix %1$s</string>
+    <string name="we_title">Bienvenue sur BragaFlix</string>
+    <string name="we_body">BragaFlix interroge toutes les sources activées quand vous appuyez sur Lecture et garde le résultat le plus rapide.</string>
     <string name="we_offline_note">Téléchargez des épisodes depuis la page d’une série et regardez-les sans connexion.</string>
     <string name="ps_born">Né(e) le %1$s</string>
     <string name="ps_known_for">Connu pour</string>
@@ -567,7 +567,7 @@
     <string name="er_vidking_integrity">Le contenu Vidking a échoué au contrôle d’intégrité</string>
     <string name="er_vidking_empty">Vidking a renvoyé un contenu vide</string>
     <string name="er_subsource_no_token">SubSource n’a fourni aucun jeton de téléchargement</string>
-    <string name="er_tmdb_links">OpenStream ouvre les liens films et séries TMDB</string>
+    <string name="er_tmdb_links">BragaFlix ouvre les liens films et séries TMDB</string>
     <string name="er_offline_short">Vous êtes hors ligne</string>
     <string name="er_download_started">Téléchargement en cours. Retrouvez-le dans Téléchargements.</string>
     <string name="er_downloading_update">Mise à jour en téléchargement</string>
@@ -709,7 +709,7 @@
     <string name="dl_progress_full">%1$d%% · %2$s sur %3$s</string>
     <string name="dl_progress_short">%1$d%% · %2$s</string>
     <string name="dl_saved_suffix">%1$s · enregistré à chaque téléchargement</string>
-    <string name="up_latest_version">OpenStream %1$s est la dernière version.</string>
+    <string name="up_latest_version">BragaFlix %1$s est la dernière version.</string>
     <string name="up_released_on">Publié le %1$s</string>
     <string name="up_whats_in">Nouveautés de %1$s</string>
     <string name="up_starting_download">Démarrage du téléchargement…</string>
@@ -740,7 +740,7 @@
     <string name="st_group_pip">Image dans l’image</string>
     <string name="st_pip_footer">Lecture/pause est toujours au centre. Android affiche trois boutons au maximum.</string>
     <string name="st_crash_include_other">Comprend %1$d rapports de plantage</string>
-    <string name="up_version_build">OpenStream %1$s (%2$d)</string>
+    <string name="up_version_build">BragaFlix %1$s (%2$d)</string>
     <string name="cd_rated_format">Noté %1$s sur 10</string>
 
     <!-- Round 3: delegate-reported leftovers -->
@@ -762,7 +762,6 @@
     <string name="play_episode">Lire l’épisode %1$s</string>
     <string name="coming_date">Arrive %1$s</string>
     <string name="coming_soon">Bientôt disponible</string>
-    <string name="play_on_youtube">Lire %1$s sur YouTube</string>
     <string name="info_released">Sortie</string>
     <string name="info_network">Chaîne</string>
     <string name="info_studios">Studios</string>
@@ -870,7 +869,7 @@
     <string name="dl_save_to_storage_failed">Impossible d’enregistrer dans le stockage</string>
     <string name="local_import_files">Importer des vidéos</string>
     <string name="local_no_files_title">Aucune vidéo locale</string>
-    <string name="local_no_files_body">Importez des fichiers vidéo de votre appareil pour les regarder dans OpenStream</string>
+    <string name="local_no_files_body">Importez des fichiers vidéo de votre appareil pour les regarder dans BragaFlix</string>
     <string name="local_file">Vidéo locale</string>
     <string name="local_delete_confirm_title">Retirer la vidéo locale ?</string>
     <string name="local_delete_confirm_body">Elle quitte seulement cette liste. Le fichier reste sur votre appareil.</string>
@@ -886,7 +885,7 @@
     <string name="dl_save_in_progress">Enregistrement déjà en cours dans Téléchargements</string>
     <string name="dl_storage_permission_needed">Autorisez l’accès au stockage pour enregistrer des vidéos dans votre dossier Téléchargements</string>
     <string name="dl_save_unsupported">Ce téléchargement ne peut pas être enregistré en un seul fichier vidéo</string>
-    <string name="dl_save_protected">Ce flux est protégé et ne peut être lu que dans OpenStream</string>
+    <string name="dl_save_protected">Ce flux est protégé et ne peut être lu que dans BragaFlix</string>
     <plurals name="local_import_success">
         <item quantity="one">%1$d vidéo importée</item>
         <item quantity="many">%1$d vidéos importées</item>

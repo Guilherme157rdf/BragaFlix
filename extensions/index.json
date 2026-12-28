@@ -7,176 +7,235 @@
     {
       "id": "yoru",
       "name": "Yoru",
-      "description": "Primary route. Fastest resolver with the broadest episode coverage, and the first source tried when you press Play.",
+      "description": "Retired: its service moved and refuses requests made by the app.",
       "version": "1.1.0",
-      "versionCode": 2,
+      "versionCode": 3,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fast", "official"],
-      "status": 1,
-      "updatedAt": "2026-08-29",
-      "installedByDefault": true,
+      "tags": [
+        "movies",
+        "series",
+        "fast",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "engine": {
         "type": "vidking-direct",
         "endpoint": "cdn/sources-with-title",
         "priority": 0
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "cypher",
       "name": "Cypher",
-      "description": "Balanced backup route for when the primary source is busy or rate limited.",
+      "description": "Retired: its service moved and refuses requests made by the app.",
       "version": "1.1.0",
-      "versionCode": 2,
+      "versionCode": 3,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "official"],
-      "status": 1,
-      "updatedAt": "2026-08-29",
-      "installedByDefault": true,
+      "tags": [
+        "movies",
+        "series",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "engine": {
         "type": "vidking-direct",
         "endpoint": "downloader2/sources-with-title",
         "priority": 1
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "breach",
       "name": "Breach",
-      "description": "Alternative route tuned for wide movie and series availability.",
+      "description": "Retired: its service moved and refuses requests made by the app.",
       "version": "1.1.0",
-      "versionCode": 2,
+      "versionCode": 3,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "official"],
-      "status": 1,
-      "updatedAt": "2026-08-29",
-      "installedByDefault": true,
+      "tags": [
+        "movies",
+        "series",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "engine": {
         "type": "vidking-direct",
         "endpoint": "m4uhd/sources-with-title",
         "priority": 2
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "neon",
       "name": "Neon",
-      "description": "Lightweight alternative source for quick failover when the main routes stall.",
+      "description": "Retired: its service moved and refuses requests made by the app.",
       "version": "1.1.0",
-      "versionCode": 2,
+      "versionCode": 3,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fast", "official"],
-      "status": 1,
-      "updatedAt": "2026-08-29",
-      "installedByDefault": true,
+      "tags": [
+        "movies",
+        "series",
+        "fast",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "engine": {
         "type": "vidking-direct",
         "endpoint": "vsrc/sources-with-title",
         "priority": 3
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "vyse",
       "name": "Vyse",
-      "description": "English-focused route that labels its audio tracks, useful when you want the original dub.",
+      "description": "Retired: its service moved and refuses requests made by the app.",
       "version": "1.1.0",
-      "versionCode": 2,
+      "versionCode": 3,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "English",
-      "tags": ["movies", "series", "english", "official"],
-      "status": 1,
-      "updatedAt": "2026-08-29",
-      "installedByDefault": true,
+      "tags": [
+        "movies",
+        "series",
+        "english",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "engine": {
         "type": "vidking-direct",
         "endpoint": "hdmovie/sources-with-title",
         "priority": 4,
         "qualityFilter": "English"
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "killjoy",
       "name": "Killjoy",
-      "description": "German-language route. Install it if you want German audio offered alongside the default sources.",
+      "description": "Retired: its service moved and refuses requests made by the app.",
       "version": "1.1.0",
-      "versionCode": 2,
+      "versionCode": 3,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "German",
-      "tags": ["movies", "series", "german", "official"],
-      "status": 1,
-      "updatedAt": "2026-08-29",
-      "installedByDefault": true,
+      "tags": [
+        "movies",
+        "series",
+        "german",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "engine": {
         "type": "vidking-direct",
         "endpoint": "meine/sources-with-title",
         "priority": 5,
         "language": "german"
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "fade",
       "name": "Fade",
-      "description": "Hindi-focused route with matching audio labels.",
+      "description": "Retired: its service moved and refuses requests made by the app.",
       "version": "1.1.0",
-      "versionCode": 2,
+      "versionCode": 3,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Hindi",
-      "tags": ["movies", "series", "hindi", "official"],
-      "status": 1,
-      "updatedAt": "2026-08-29",
-      "installedByDefault": true,
+      "tags": [
+        "movies",
+        "series",
+        "hindi",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "engine": {
         "type": "vidking-direct",
         "endpoint": "hdmovie/sources-with-title",
         "priority": 6,
         "qualityFilter": "Hindi"
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "omen",
       "name": "Omen",
-      "description": "Extra coverage for titles that the primary routes cannot find.",
+      "description": "Retired: its service moved and refuses requests made by the app.",
       "version": "1.1.0",
-      "versionCode": 2,
+      "versionCode": 3,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "official"],
-      "status": 1,
-      "updatedAt": "2026-08-29",
-      "installedByDefault": true,
+      "tags": [
+        "movies",
+        "series",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "engine": {
         "type": "vidking-direct",
         "endpoint": "lamovie/sources-with-title",
         "priority": 7
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "raze",
       "name": "Raze",
-      "description": "Additional high-availability fallback route for older or obscure titles.",
+      "description": "Retired: its service moved and refuses requests made by the app.",
       "version": "1.1.0",
-      "versionCode": 2,
+      "versionCode": 3,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "official"],
-      "status": 1,
-      "updatedAt": "2026-08-29",
-      "installedByDefault": true,
+      "tags": [
+        "movies",
+        "series",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "engine": {
         "type": "vidking-direct",
         "endpoint": "superflix/sources-with-title",
         "priority": 8
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "anikoto",
@@ -185,9 +244,16 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["anime", "sub", "dub", "official"],
+      "tags": [
+        "anime",
+        "sub",
+        "dub",
+        "official"
+      ],
       "status": 3,
       "updatedAt": "2026-09-27",
       "installedByDefault": true,
@@ -204,9 +270,16 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["anime", "sub", "dub", "official"],
+      "tags": [
+        "anime",
+        "sub",
+        "dub",
+        "official"
+      ],
       "status": 3,
       "updatedAt": "2026-09-27",
       "installedByDefault": true,
@@ -219,53 +292,74 @@
     {
       "id": "animepahe",
       "name": "animepahe",
-      "description": "Anime only. Small, high-quality encodes from several fansub groups. Passes a Cloudflare check in a hidden browser the first time, so it can be slow to start.",
+      "description": "Retired: the site now asks for a human check the app cannot pass.",
       "version": "1.0.0",
-      "versionCode": 1,
+      "versionCode": 2,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["anime", "sub", "dub", "official"],
-      "status": 3,
-      "updatedAt": "2026-09-27",
-      "installedByDefault": true,
+      "tags": [
+        "anime",
+        "sub",
+        "dub",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "engine": {
         "type": "animepahe",
         "endpoint": "https://animepahe.pw",
         "priority": 11
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "fouranimo",
       "name": "FourAnimo",
-      "description": "Anime only. Sub and dub in HLS, found by AniList id, with captions and intro/outro times.",
+      "description": "Retired: its server is offline.",
       "version": "1.0.0",
-      "versionCode": 1,
+      "versionCode": 2,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["anime", "sub", "dub", "official"],
-      "status": 3,
-      "updatedAt": "2026-09-28",
-      "installedByDefault": true,
+      "tags": [
+        "anime",
+        "sub",
+        "dub",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "engine": {
         "type": "fouranimo",
         "endpoint": "https://cdn.4animo.xyz",
         "priority": 12
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "animegg",
       "name": "AnimeGG",
       "description": "Anime only. Sub and dub as MP4 files up to 1080p.",
       "version": "1.0.0",
-      "versionCode": 1,
+      "versionCode": 2,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["anime", "sub", "dub", "official"],
+      "tags": [
+        "anime",
+        "sub",
+        "dub",
+        "official"
+      ],
       "status": 3,
-      "updatedAt": "2026-09-28",
+      "updatedAt": "2026-12-23",
       "installedByDefault": true,
       "engine": {
         "type": "animegg",
@@ -280,9 +374,17 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["anime", "sub", "dub", "multi-audio", "official"],
+      "tags": [
+        "anime",
+        "sub",
+        "dub",
+        "multi-audio",
+        "official"
+      ],
       "status": 3,
       "updatedAt": "2026-11-27",
       "installedByDefault": true,
@@ -295,38 +397,51 @@
     {
       "id": "anipm-default",
       "name": "AniPM Default",
-      "description": "Anime only. AniPM's default server, played through its Settlar embed in a hidden browser. Slow and used only when every direct source fails.",
+      "description": "Retired: its player no longer exposes a stream the app can read.",
       "version": "1.0.0",
-      "versionCode": 1,
+      "versionCode": 2,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["anime", "fallback", "official"],
-      "status": 2,
-      "updatedAt": "2026-11-27",
-      "installedByDefault": true,
+      "tags": [
+        "anime",
+        "fallback",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "fallback": true,
       "engine": {
         "type": "anipm-default",
         "endpoint": "https://anipm.pk",
         "priority": 90
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "hdhub",
       "name": "HdHub",
       "description": "Stremio add-on with many direct releases per title, up to 4K, including Hindi and dual-audio files. Large files: best on a fast connection.",
       "version": "1.0.7",
-      "versionCode": 1,
+      "versionCode": 2,
       "apiVersion": 1,
-      "authors": ["Stremio add-on"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
       "iconUrl": "https://hdhub.thevolecitor.qzz.io/logo.png",
-      "tags": ["movies", "series", "stremio", "4k"],
+      "tags": [
+        "movies",
+        "series",
+        "stremio",
+        "4k"
+      ],
       "status": 3,
-      "updatedAt": "2026-10-02",
+      "updatedAt": "2026-12-23",
       "homepage": "https://hdhub.thevolecitor.qzz.io",
-      "installedByDefault": false,
+      "installedByDefault": true,
       "engine": {
         "type": "stremio",
         "endpoint": "https://hdhub.thevolecitor.qzz.io/eyJ0b3Jib3giOiJ1bnNldCIsInF1YWxpdGllcyI6IjIxNjBwLDEwODBwLDcyMHAiLCJzb3J0IjoiZGVzYyJ9",
@@ -340,14 +455,21 @@
       "version": "0.11.1",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["Stremio add-on"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
       "iconUrl": "https://yastream.tamthai.de/img/yas.png",
-      "tags": ["series", "movies", "stremio", "asian-drama"],
+      "tags": [
+        "series",
+        "movies",
+        "stremio",
+        "asian-drama"
+      ],
       "status": 3,
       "updatedAt": "2026-10-02",
       "homepage": "https://yastream.tamthai.de",
-      "installedByDefault": false,
+      "installedByDefault": true,
       "engine": {
         "type": "stremio",
         "endpoint": "https://yastream.tamthai.de",
@@ -357,18 +479,25 @@
     {
       "id": "zeus",
       "name": "Zeus",
-      "description": "Stremio add-on with Portuguese (Brazil) dubbed and subtitled movies, series and anime.",
+      "description": "Retired: the add-on's address no longer exists.",
       "version": "0.39.4",
-      "versionCode": 1,
+      "versionCode": 2,
       "apiVersion": 1,
-      "authors": ["Stremio add-on"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Portuguese",
       "iconUrl": "https://i.imgur.com/7Jr9ng6.jpg",
-      "tags": ["movies", "series", "stremio", "portuguese"],
-      "status": 3,
-      "updatedAt": "2026-10-02",
+      "tags": [
+        "movies",
+        "series",
+        "stremio",
+        "portuguese"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "homepage": "https://398fe185fed6-zeus.baby-beamup.club",
-      "installedByDefault": false,
+      "installedByDefault": true,
       "engine": {
         "type": "stremio",
         "endpoint": "https://398fe185fed6-zeus.baby-beamup.club/v1-p1kv-q3j",
@@ -378,18 +507,25 @@
     {
       "id": "froststream",
       "name": "FrostStream",
-      "description": "Stremio add-on with Portuguese (Brazil) dubbed and subtitled movies and series.",
+      "description": "Retired: the add-on moved to a site that needs an account.",
       "version": "2.2.7",
-      "versionCode": 1,
+      "versionCode": 2,
       "apiVersion": 1,
-      "authors": ["Stremio add-on"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Portuguese",
       "iconUrl": "https://i.imgur.com/yuG0ZIU.jpeg",
-      "tags": ["movies", "series", "stremio", "portuguese"],
-      "status": 3,
-      "updatedAt": "2026-10-02",
+      "tags": [
+        "movies",
+        "series",
+        "stremio",
+        "portuguese"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "homepage": "https://froststream.cloutteam.com",
-      "installedByDefault": false,
+      "installedByDefault": true,
       "engine": {
         "type": "stremio",
         "endpoint": "https://froststream.cloutteam.com",
@@ -403,14 +539,21 @@
       "version": "1.1.9",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["Stremio add-on"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Portuguese",
       "iconUrl": "https://fenixflix.fenixhub.online/logo.png",
-      "tags": ["series", "movies", "stremio", "portuguese"],
+      "tags": [
+        "series",
+        "movies",
+        "stremio",
+        "portuguese"
+      ],
       "status": 3,
       "updatedAt": "2026-10-02",
       "homepage": "https://fenixflix.fenixhub.online",
-      "installedByDefault": false,
+      "installedByDefault": true,
       "engine": {
         "type": "stremio",
         "endpoint": "https://fenixflix.fenixhub.online",
@@ -424,9 +567,16 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback", "official"],
+      "tags": [
+        "movies",
+        "series",
+        "fallback",
+        "official"
+      ],
       "status": 3,
       "updatedAt": "2026-09-26",
       "installedByDefault": true,
@@ -441,23 +591,30 @@
     {
       "id": "sage",
       "name": "Sage",
-      "description": "Web player route with wide series coverage. Steps in when the main routes fail.",
+      "description": "Retired: its site no longer exists.",
       "version": "1.0.0",
-      "versionCode": 1,
+      "versionCode": 2,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback", "official"],
-      "status": 3,
-      "updatedAt": "2026-09-26",
-      "installedByDefault": true,
+      "tags": [
+        "movies",
+        "series",
+        "fallback",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "fallback": true,
       "engine": {
         "type": "web-embed",
         "movieUrl": "https://player.videasy.net/movie/{tmdbId}",
         "tvUrl": "https://player.videasy.net/tv/{tmdbId}/{season}/{episode}",
         "priority": 21
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "sova",
@@ -466,9 +623,16 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback", "official"],
+      "tags": [
+        "movies",
+        "series",
+        "fallback",
+        "official"
+      ],
       "status": 3,
       "updatedAt": "2026-09-26",
       "installedByDefault": true,
@@ -487,9 +651,16 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback", "official"],
+      "tags": [
+        "movies",
+        "series",
+        "fallback",
+        "official"
+      ],
       "status": 3,
       "updatedAt": "2026-09-26",
       "installedByDefault": true,
@@ -504,65 +675,86 @@
     {
       "id": "reyna",
       "name": "Reyna",
-      "description": "Web player route with multiple mirrors behind it. Used as a backup.",
+      "description": "Retired: its player pages were taken down.",
       "version": "1.0.0",
-      "versionCode": 1,
+      "versionCode": 2,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback", "official"],
-      "status": 3,
-      "updatedAt": "2026-09-26",
-      "installedByDefault": true,
+      "tags": [
+        "movies",
+        "series",
+        "fallback",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "fallback": true,
       "engine": {
         "type": "web-embed",
         "movieUrl": "https://vidzee.wtf/movie/{tmdbId}",
         "tvUrl": "https://vidzee.wtf/tv/{tmdbId}/{season}/{episode}",
         "priority": 24
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "viper",
       "name": "Viper",
-      "description": "Web player route kept for extra coverage when other backups are busy.",
+      "description": "Retired: its server is offline.",
       "version": "1.0.0",
-      "versionCode": 1,
+      "versionCode": 2,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback", "official"],
-      "status": 3,
-      "updatedAt": "2026-09-26",
-      "installedByDefault": true,
+      "tags": [
+        "movies",
+        "series",
+        "fallback",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "fallback": true,
       "engine": {
         "type": "web-embed",
         "movieUrl": "https://player.vidplus.pro/embed/movie/{tmdbId}",
         "tvUrl": "https://player.vidplus.pro/embed/tv/{tmdbId}/{season}/{episode}",
         "priority": 25
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "skye",
       "name": "Skye",
-      "description": "Long-running web player route with a large movie library. Used as a backup.",
+      "description": "Retired: its pages no longer lead to a stream.",
       "version": "1.0.0",
-      "versionCode": 1,
+      "versionCode": 2,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback", "official"],
-      "status": 3,
-      "updatedAt": "2026-09-26",
-      "installedByDefault": true,
+      "tags": [
+        "movies",
+        "series",
+        "fallback",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "fallback": true,
       "engine": {
         "type": "web-embed",
         "movieUrl": "https://www.2embed.cc/embed/{tmdbId}",
         "tvUrl": "https://www.2embed.cc/embedtv/{tmdbId}&s={season}&e={episode}",
         "priority": 26
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "astra",
@@ -571,9 +763,16 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback", "official"],
+      "tags": [
+        "movies",
+        "series",
+        "fallback",
+        "official"
+      ],
       "status": 3,
       "updatedAt": "2026-09-26",
       "installedByDefault": true,
@@ -588,44 +787,58 @@
     {
       "id": "harbor",
       "name": "Harbor",
-      "description": "Lightweight web player route for extra failover.",
+      "description": "Retired: its pages now lead to adverts.",
       "version": "1.0.0",
-      "versionCode": 1,
+      "versionCode": 2,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback", "official"],
-      "status": 3,
-      "updatedAt": "2026-09-26",
-      "installedByDefault": true,
+      "tags": [
+        "movies",
+        "series",
+        "fallback",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "fallback": true,
       "engine": {
         "type": "web-embed",
         "movieUrl": "https://vidjoy.pro/embed/movie/{tmdbId}",
         "tvUrl": "https://vidjoy.pro/embed/tv/{tmdbId}/{season}/{episode}",
         "priority": 28
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "clove",
       "name": "Clove",
-      "description": "Multi-mirror web player route with broad movie and series coverage. Used as a backup.",
+      "description": "Retired: its player no longer exposes a stream the app can read.",
       "version": "1.0.0",
-      "versionCode": 1,
+      "versionCode": 2,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback", "official"],
-      "status": 3,
-      "updatedAt": "2026-11-27",
-      "installedByDefault": true,
+      "tags": [
+        "movies",
+        "series",
+        "fallback",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "fallback": true,
       "engine": {
         "type": "web-embed",
         "movieUrl": "https://vidsrc.me/embed/movie?tmdb={tmdbId}",
         "tvUrl": "https://vidsrc.me/embed/tv?tmdb={tmdbId}&season={season}&episode={episode}",
         "priority": 20
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "iso",
@@ -634,9 +847,16 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback", "official"],
+      "tags": [
+        "movies",
+        "series",
+        "fallback",
+        "official"
+      ],
       "status": 3,
       "updatedAt": "2026-11-27",
       "installedByDefault": true,
@@ -655,9 +875,16 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback", "official"],
+      "tags": [
+        "movies",
+        "series",
+        "fallback",
+        "official"
+      ],
       "status": 3,
       "updatedAt": "2026-11-27",
       "installedByDefault": true,
@@ -672,23 +899,30 @@
     {
       "id": "gekko",
       "name": "Gekko",
-      "description": "Community web player route, tried last among the backups.",
+      "description": "Retired: its site was replaced by a placeholder page.",
       "version": "1.0.0",
-      "versionCode": 1,
+      "versionCode": 2,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback", "official"],
-      "status": 3,
-      "updatedAt": "2026-09-26",
-      "installedByDefault": true,
+      "tags": [
+        "movies",
+        "series",
+        "fallback",
+        "official"
+      ],
+      "status": 0,
+      "updatedAt": "2026-12-23",
       "fallback": true,
       "engine": {
         "type": "web-embed",
         "movieUrl": "https://spencerdevs.xyz/movie/{tmdbId}",
         "tvUrl": "https://spencerdevs.xyz/tv/{tmdbId}/{season}/{episode}",
         "priority": 29
-      }
+      },
+      "installedByDefault": true
     },
     {
       "id": "web-fallback",
@@ -697,9 +931,14 @@
       "version": "1.1.0",
       "versionCode": 2,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["fallback", "official"],
+      "tags": [
+        "fallback",
+        "official"
+      ],
       "status": 2,
       "updatedAt": "2026-08-29",
       "installedByDefault": true,
@@ -716,9 +955,15 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback"],
+      "tags": [
+        "movies",
+        "series",
+        "fallback"
+      ],
       "status": 3,
       "updatedAt": "2026-12-17",
       "installedByDefault": false,
@@ -737,9 +982,15 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback"],
+      "tags": [
+        "movies",
+        "series",
+        "fallback"
+      ],
       "status": 3,
       "updatedAt": "2026-12-17",
       "installedByDefault": false,
@@ -758,9 +1009,15 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback"],
+      "tags": [
+        "movies",
+        "series",
+        "fallback"
+      ],
       "status": 3,
       "updatedAt": "2026-12-17",
       "installedByDefault": false,
@@ -779,9 +1036,15 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback"],
+      "tags": [
+        "movies",
+        "series",
+        "fallback"
+      ],
       "status": 3,
       "updatedAt": "2026-12-17",
       "installedByDefault": false,
@@ -800,9 +1063,15 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback"],
+      "tags": [
+        "movies",
+        "series",
+        "fallback"
+      ],
       "status": 3,
       "updatedAt": "2026-12-17",
       "installedByDefault": false,
@@ -821,9 +1090,15 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback"],
+      "tags": [
+        "movies",
+        "series",
+        "fallback"
+      ],
       "status": 3,
       "updatedAt": "2026-12-17",
       "installedByDefault": false,
@@ -842,9 +1117,15 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback"],
+      "tags": [
+        "movies",
+        "series",
+        "fallback"
+      ],
       "status": 3,
       "updatedAt": "2026-12-17",
       "installedByDefault": false,
@@ -863,9 +1144,15 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback"],
+      "tags": [
+        "movies",
+        "series",
+        "fallback"
+      ],
       "status": 3,
       "updatedAt": "2026-12-17",
       "installedByDefault": false,
@@ -884,9 +1171,15 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["BragaFlix"],
+      "authors": [
+        "BragaFlix"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "fallback"],
+      "tags": [
+        "movies",
+        "series",
+        "fallback"
+      ],
       "status": 3,
       "updatedAt": "2026-12-17",
       "installedByDefault": false,
@@ -905,9 +1198,16 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["Stremio add-on"],
+      "authors": [
+        "Stremio add-on"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "stremio", "http"],
+      "tags": [
+        "movies",
+        "series",
+        "stremio",
+        "http"
+      ],
       "status": 3,
       "updatedAt": "2026-12-17",
       "homepage": "https://nuviostreams.hayd.uk",
@@ -925,9 +1225,16 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["Stremio add-on"],
+      "authors": [
+        "Stremio add-on"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "stremio", "http"],
+      "tags": [
+        "movies",
+        "series",
+        "stremio",
+        "http"
+      ],
       "status": 3,
       "updatedAt": "2026-12-17",
       "homepage": "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club",
@@ -945,9 +1252,16 @@
       "version": "1.9.1",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["Stremio add-on"],
+      "authors": [
+        "Stremio add-on"
+      ],
       "language": "Multi",
-      "tags": ["movies", "series", "stremio", "http"],
+      "tags": [
+        "movies",
+        "series",
+        "stremio",
+        "http"
+      ],
       "status": 3,
       "updatedAt": "2026-12-17",
       "homepage": "https://github.com/sooti/sootio-stremio-addon",
@@ -965,9 +1279,16 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["Stremio add-on"],
+      "authors": [
+        "Stremio add-on"
+      ],
       "language": "Persian",
-      "tags": ["movies", "series", "stremio", "persian"],
+      "tags": [
+        "movies",
+        "series",
+        "stremio",
+        "persian"
+      ],
       "status": 3,
       "updatedAt": "2026-12-17",
       "homepage": "https://pstream.ir",
@@ -985,9 +1306,16 @@
       "version": "1.0.0",
       "versionCode": 1,
       "apiVersion": 1,
-      "authors": ["Stremio add-on"],
+      "authors": [
+        "Stremio add-on"
+      ],
       "language": "Portuguese",
-      "tags": ["meta", "subtitle", "portuguese", "stremio"],
+      "tags": [
+        "meta",
+        "subtitle",
+        "portuguese",
+        "stremio"
+      ],
       "status": 3,
       "updatedAt": "2026-12-17",
       "homepage": "https://github.com/vdutch/stremio-addon-traducao-ptpt",

@@ -8,6 +8,7 @@ import coil3.SingletonImageLoader
 import coil3.disk.DiskCache
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import com.ivor.openstream.data.cache.CacheBudget
+import com.ivor.openstream.data.cache.LanguageCacheCleaner
 import com.ivor.openstream.data.diagnostics.Diagnostics
 import com.ivor.openstream.data.downloads.SmartDownloads
 import com.ivor.openstream.data.downloads.WatchedDownloadCleaner
@@ -16,6 +17,7 @@ import com.ivor.openstream.data.settings.AppDns
 import com.ivor.openstream.data.settings.AppLocale
 import com.ivor.openstream.data.settings.AppSettingsStore
 import com.ivor.openstream.data.settings.CacheSize
+import com.ivor.openstream.presentation.widget.ContinueWatchingWidgetUpdater
 import dagger.hilt.android.HiltAndroidApp
 import okhttp3.OkHttpClient
 import okio.Path.Companion.toOkioPath
@@ -37,6 +39,12 @@ class OpenStreamApp : Application(), SingletonImageLoader.Factory {
     @Inject
     lateinit var watchedDownloadCleaner: WatchedDownloadCleaner
 
+    @Inject
+    lateinit var continueWatchingWidget: ContinueWatchingWidgetUpdater
+
+    @Inject
+    lateinit var languageCacheCleaner: LanguageCacheCleaner
+
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(AppLocale.wrap(base, AppLocale.savedTag(base)))
     }
@@ -52,6 +60,8 @@ class OpenStreamApp : Application(), SingletonImageLoader.Factory {
         }
         smartDownloads.start()
         watchedDownloadCleaner.start()
+        continueWatchingWidget.start()
+        languageCacheCleaner.start()
     }
 
     /**

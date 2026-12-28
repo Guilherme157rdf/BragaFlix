@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Brand / system -->
-    <string name="app_name">OpenStream</string>
+    <string name="app_name">BragaFlix</string>
     <string name="download_channel_name">डाउनलोड</string>
 
     <!-- Bottom navigation / rail -->
@@ -422,8 +422,8 @@
     <string name="st_restored_counts">%1$s पुनर्स्थापित किया गया</string>
     <string name="st_restored_settings">सेटिंग पुनर्स्थापित; आपकी लाइब्रेरी पहले से अद्यतन थी</string>
     <string name="st_could_not_restore">वह फ़ाइल पुनर्स्थापित नहीं हो सकी</string>
-    <string name="st_not_backup">यह OpenStream बैकअप नहीं है</string>
-    <string name="st_backup_newer">यह बैकअप OpenStream के नए संस्करण से है</string>
+    <string name="st_not_backup">यह BragaFlix बैकअप नहीं है</string>
+    <string name="st_backup_newer">यह बैकअप BragaFlix के नए संस्करण से है</string>
     <string name="st_merge_note">मर्ज होता है; इस डिवाइस से कुछ हटता नहीं</string>
     <string name="st_export_diag">निदान निर्यात करें</string>
     <string name="st_diag_hint">बग रिपोर्ट के लिए डिवाइस विवरण और हाल का लॉग</string>
@@ -443,15 +443,15 @@
     <string name="st_could_not_github">GitHub तक नहीं पहुंच सके। अपना कनेक्शन जांचें और फिर से प्रयास करें।</string>
     <string name="st_could_not_catalog">कैटलॉग तक नहीं पहुंच सके</string>
     <string name="st_android_confirm_update">Android आपको अपडेट की पुष्टि करने को कहेगा। आपका इतिहास, सहेजे टाइटल और डाउनलोड बने रहते हैं।</string>
-    <string name="st_allow_install_note">पहले OpenStream को अपडेट इंस्टॉल करने दें, फिर वापस आकर इंस्टॉल पर टैप करें।</string>
+    <string name="st_allow_install_note">पहले BragaFlix को अपडेट इंस्टॉल करने दें, फिर वापस आकर इंस्टॉल पर टैप करें।</string>
     <string name="st_storage_help">संग्रहण और सहायता</string>
     <string name="st_on_device">इस डिवाइस पर</string>
     <string name="st_crash_include">%1$d क्रैश रिपोर्ट सहित</string>
     <string name="st_repo_data_note">रिपॉज़िटरी कोड नहीं, डेटा देती हैं</string>
-    <string name="st_repo_data_body">एक्सटेंशन केवल ऐसा रिज़ॉल्वर चुनता और कॉन्फ़िगर करता है जो OpenStream में पहले से है, इसलिए कोई तृतीय-पक्ष सूची आपके डिवाइस पर अपना कोड नहीं चला सकती।</string>
+    <string name="st_repo_data_body">एक्सटेंशन केवल ऐसा रिज़ॉल्वर चुनता और कॉन्फ़िगर करता है जो BragaFlix में पहले से है, इसलिए कोई तृतीय-पक्ष सूची आपके डिवाइस पर अपना कोड नहीं चला सकती।</string>
     <string name="st_source_install_note">कम से कम एक स्रोत एक्सटेंशन इंस्टॉल करें, वरना प्लेबैक के पास कुछ नहीं होगा।</string>
     <string name="st_extensions_data_only">एक्सटेंशन केवल डेटा हैं: वे ऐप के साथ आने वाले रिज़ॉल्वर कॉन्फ़िगर करते हैं और कोड नहीं चला सकते।</string>
-    <string name="st_race_note">आपके Play दबाते ही OpenStream हर सक्षम स्रोत को एक साथ दौड़ाता है और सबसे तेज़ परिणाम रखता है।</string>
+    <string name="st_race_note">आपके Play दबाते ही BragaFlix हर सक्षम स्रोत को एक साथ दौड़ाता है और सबसे तेज़ परिणाम रखता है।</string>
     <string name="st_add_repo_hint">रिपॉज़िटरी या Stremio ऐड-ऑन जोड़ें</string>
     <string name="st_add_repository">रिपॉज़िटरी जोड़ें</string>
     <string name="st_repo_placeholder">index.json का लिंक, या Stremio ऐड-ऑन का manifest.json चिपकाएं (stremio:// लिंक भी चलते हैं)</string>
@@ -520,8 +520,8 @@
     <string name="pf_keep_one">कम से कम एक प्रोफ़ाइल रखें</string>
     <string name="pf_this_history">इस प्रोफ़ाइल का इतिहास, देखना जारी रखें और फिर से शुरू करने की स्थितियां</string>
     <string name="pf_clear_profile_history">इससे इसका देखने का इतिहास और फिर से शुरू करने के बिंदु साफ़ होते हैं, देखना जारी रखें सहित।</string>
-    <string name="pf_welcome">OpenStream में आपका स्वागत है</string>
-    <string name="pf_thanks">OpenStream आज़माने के लिए धन्यवाद।</string>
+    <string name="pf_welcome">BragaFlix में आपका स्वागत है</string>
+    <string name="pf_thanks">BragaFlix आज़माने के लिए धन्यवाद।</string>
     <string name="pf_needs_playback">अभी सब कुछ नहीं चलता</string>
 
     <!-- Lists / saved -->
@@ -573,11 +573,11 @@
     <string name="up_attention">ध्यान आवश्यक है</string>
     <string name="up_source_code">स्रोत कोड</string>
     <string name="up_website">वेबसाइट</string>
-    <string name="up_version_format">OpenStream %1$s</string>
+    <string name="up_version_format">BragaFlix %1$s</string>
 
     <!-- Welcome -->
-    <string name="we_title">OpenStream में आपका स्वागत है</string>
-    <string name="we_body">आपके Play दबाते ही OpenStream हर सक्षम स्रोत को एक साथ दौड़ाता है और सबसे तेज़ परिणाम रखता है।</string>
+    <string name="we_title">BragaFlix में आपका स्वागत है</string>
+    <string name="we_body">आपके Play दबाते ही BragaFlix हर सक्षम स्रोत को एक साथ दौड़ाता है और सबसे तेज़ परिणाम रखता है।</string>
     <string name="we_offline_note">किसी भी शो के पेज से एपिसोड डाउनलोड करें और बिना कनेक्शन के देखें।</string>
 
     <!-- Person -->
@@ -602,7 +602,7 @@
     <string name="er_vidking_integrity">Vidking पेलोड अखंडता जांच में विफल रहा</string>
     <string name="er_vidking_empty">Vidking ने खाली पेलोड लौटाया</string>
     <string name="er_subsource_no_token">SubSource ने कोई डाउनलोड टोकन नहीं दिया</string>
-    <string name="er_tmdb_links">OpenStream TMDB फ़िल्म और टीवी लिंक खोलता है</string>
+    <string name="er_tmdb_links">BragaFlix TMDB फ़िल्म और टीवी लिंक खोलता है</string>
     <string name="er_offline_short">आप ऑफ़लाइन हैं</string>
     <string name="er_download_started">डाउनलोड हो रहा है। डाउनलोड में देखें।</string>
     <string name="er_downloading_update">अपडेट डाउनलोड हो रहा है</string>
@@ -750,7 +750,7 @@
     <string name="dl_progress_full">%1$d%% · %3$s में से %2$s</string>
     <string name="dl_progress_short">%1$d%% · %2$s</string>
     <string name="dl_saved_suffix">%1$s · हर डाउनलोड के साथ सहेजा गया</string>
-    <string name="up_latest_version">OpenStream %1$s नवीनतम संस्करण है।</string>
+    <string name="up_latest_version">BragaFlix %1$s नवीनतम संस्करण है।</string>
     <string name="up_released_on">%1$s को जारी हुआ</string>
     <string name="up_whats_in">%1$s में नया क्या है</string>
     <string name="up_starting_download">डाउनलोड शुरू हो रहा है…</string>
@@ -781,7 +781,7 @@
     <string name="st_group_pip">पिक्चर इन पिक्चर</string>
     <string name="st_pip_footer">चलाएं/रोकें हमेशा बीच में रहता है। Android अधिकतम तीन बटन दिखाता है।</string>
     <string name="st_crash_include_other">%1$d क्रैश रिपोर्ट सहित</string>
-    <string name="up_version_build">OpenStream %1$s (%2$d)</string>
+    <string name="up_version_build">BragaFlix %1$s (%2$d)</string>
     <string name="cd_rated_format">10 में से %1$s</string>
 
     <!-- Round 3: delegate-reported leftovers -->
@@ -803,7 +803,6 @@
     <string name="play_episode">एपिसोड %1$s चलाएं</string>
     <string name="coming_date">%1$s को आ रहा है</string>
     <string name="coming_soon">जल्द आ रहा है</string>
-    <string name="play_on_youtube">YouTube पर %1$s चलाएं</string>
     <string name="info_released">रिलीज़</string>
     <string name="info_network">नेटवर्क</string>
     <string name="info_studios">स्टूडियो</string>
@@ -911,7 +910,7 @@
     <string name="dl_save_to_storage_failed">स्टोरेज में सेव नहीं हो सका</string>
     <string name="local_import_files">वीडियो इंपोर्ट करें</string>
     <string name="local_no_files_title">कोई लोकल वीडियो नहीं</string>
-    <string name="local_no_files_body">OpenStream में देखने के लिए अपने डिवाइस से वीडियो फ़ाइलें इंपोर्ट करें</string>
+    <string name="local_no_files_body">BragaFlix में देखने के लिए अपने डिवाइस से वीडियो फ़ाइलें इंपोर्ट करें</string>
     <string name="local_file">लोकल वीडियो</string>
     <string name="local_delete_confirm_title">लोकल वीडियो हटाएँ?</string>
     <string name="local_delete_confirm_body">यह सिर्फ़ इस सूची से हटेगा। फ़ाइल आपके डिवाइस पर रहेगी।</string>
@@ -927,7 +926,7 @@
     <string name="dl_save_in_progress">यह पहले से डाउनलोड में सेव हो रहा है</string>
     <string name="dl_storage_permission_needed">वीडियो को डाउनलोड फ़ोल्डर में सेव करने के लिए स्टोरेज की अनुमति दें</string>
     <string name="dl_save_unsupported">यह डाउनलोड एक वीडियो फ़ाइल के रूप में सेव नहीं हो सकता</string>
-    <string name="dl_save_protected">यह स्ट्रीम सुरक्षित है, इसलिए यह सिर्फ़ OpenStream में चल सकती है</string>
+    <string name="dl_save_protected">यह स्ट्रीम सुरक्षित है, इसलिए यह सिर्फ़ BragaFlix में चल सकती है</string>
     <plurals name="local_import_success">
         <item quantity="one">%1$d वीडियो इंपोर्ट हुआ</item>
         <item quantity="other">%1$d वीडियो इंपोर्ट हुए</item>
