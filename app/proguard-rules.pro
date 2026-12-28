@@ -30,6 +30,9 @@
 # Named only in the manifest (Cast framework options), so R8 can't see it's used.
 -keep class com.ivor.openstream.data.cast.CastOptionsProvider { *; }
 
+# BragaFlix login: Firebase Database deserializes this model by reflection.
+-keep class com.ivor.openstream.data.model.Usuario { *; }
+
 # Release: strip verbose logging (14+ files use android.util.Log).
 # Keep warnings/errors so crash triage still has signal.
 -assumenosideeffects class android.util.Log {
